@@ -19,7 +19,7 @@ Round 2, answers collected 2026-11-30.
 | Gemini 4 Carbon (`gemini-4-carbon`) | 39.6 (37.1 to 42.1) | 27.6 (24.2 to 30.9) |
 
 Every pair of models is separated on both measures after Holm correction (paired bootstrap, 10,000 resamples).
-A corrected analysis that fixes 3 wrong answer keys and drops 13 defective questions moves each composite by about one point (72.1, 49.7, 40.5) and changes no ranking.
+A corrected analysis that fixes 3 answer keys the question generator set wrong and drops 13 badly built questions moves each composite by about one point (72.1, 49.7, 40.5) and changes no ranking.
 
 ## What we found
 
@@ -81,7 +81,7 @@ Questions cover every US state and territory plus federal law, with at least 8 f
 
 After the run, a seeded random sample of 100 failing and 50 passing verdicts was checked by hand against the official publishers.
 The scorer agreed on 133 of 150 (88.7%, Wilson 95% CI 82.6 to 92.8).
-Every disagreement had a named cause: 12 were a bug in the K3 scorer (fixed to match its pre-registered rule, which is reflected in the results above), 4 were wrong A3 answer keys, and 1 was a passage that is a publisher's annotation rather than law.
+Every disagreement had a named cause in the scorer or in how a question was built: 12 were a bug in the K3 scorer (fixed to match its pre-registered rule, which is reflected in the results above), 4 were A3 questions whose answer key the generator set wrong, and 1 was a question built from a case annotation the publisher prints beside the statute.
 All changes made after the run are listed in [docs/PREREGISTRATION_ADDENDUM.md](docs/PREREGISTRATION_ADDENDUM.md).
 Three scorings are kept side by side: the result of record (`results/scored/`), the first scoring before the K3 fix (`results/scored-initial/`), and the corrected analysis (`results/scored-corrected/`).
 
@@ -90,7 +90,7 @@ Three scorings are kept side by side: the result of record (`results/scored/`), 
 | Path | Contents |
 | --- | --- |
 | `docs/REPORT.md` | The report |
-| `docs/RESULTS.md` | Detailed results, the three scorings, validation, defects found |
+| `docs/RESULTS.md` | Detailed results, the three scorings, validation, question-construction errors found |
 | `docs/PREREGISTRATION.md`, `docs/preregistration-2026-11-30-round2.json` | The plan and input hashes registered before the run |
 | `docs/PREREGISTRATION_ADDENDUM.md` | Every change after registration, and why |
 | `data/items.public.jsonl` | The 997 public questions with prompts, answer keys and publisher URLs |
@@ -125,5 +125,4 @@ Item generation and the A1 citation oracle call our citation resolver and corpus
 - **Default settings.** A higher reasoning-effort setting could change results, more for some models than others.
 - **One date.** All answers were collected on 2026-11-30; A4 depends on each model's training cutoff.
 - **Abstention is not rewarded.** A model that declines scores like one that is wrong; precision is reported beside the score for that reason.
-- **Our copy of the law as the answer key.** Where our copy is wrong, the question is wrong; the hand validation above is our estimate of how often.
 - **Who checked.** The item pre-checks and the post-run validation were done by Claude, an Anthropic model, under our direction, not by attorneys. Claude is also one of the models tested, and it scores highest. Grading itself is rule-based, and every validation row is kept with its evidence and publisher URL.

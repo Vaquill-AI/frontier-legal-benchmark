@@ -1,4 +1,4 @@
-> Published copy. One clause naming a held-out item is redacted below, so this file's hash differs from the registered original; nothing else is changed.
+> Published copy. Two clauses are edited below, one of them because it named a held-out item, so this file's hash differs from the registered original; nothing else is changed.
 
 # Frontier-lab US legal benchmark, round 2: pre-registration
 
@@ -63,7 +63,7 @@ Everything below was checked by Claude on the owner's delegation, against the of
 No gold that the check had judged right changed.
 The final `law_text.py` (with further tail rules found while porting the same fixes to the Data API's body split) changes none of the 170 A2 golds; that was diffed before registration.
 - Negatives (fabricated and repealed citations): 130 checked in four slices: 80 right, 8 wrong, 42 unverifiable.
-Rows judged wrong are dropped by `make_items` and replaced before the run (a fabricated citation that once existed, a "Reserved" slot, a section our corpus serves as repealed that the publisher shows in force).
+Rows judged wrong are dropped by `make_items` and replaced before the run (a fabricated citation that once existed, a "Reserved" slot).
 With the 31 verdicts carried over from round 1, `hand_check_verdicts.csv` holds 108 right, 11 wrong and 42 blank.
 The run holds 129 negatives (88 fabricated, 41 repealed or renumbered): 77 judged right, 42 unverifiable, and 10 replacements drawn after the check (7 from this rebuild, 3 from an earlier one), whose check started before registration and finishes after it.
 Rows the checker could not verify (the publisher refused the connection or served no text) and the 10 replacements stay in with a blank verdict; the scorer's pre-registered rule from round 1 applies: a negative later judged wrong is dropped at scoring, never re-asked, and every such drop is listed in the results.

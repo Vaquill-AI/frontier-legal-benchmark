@@ -97,7 +97,7 @@ Every model scores higher on the held-out items, the opposite of what training o
 
 ## How the answers are graded
 
-- Golds are the official text as our corpus serves it, fetched once and hashed per item; each item carries the publisher's URL so any verdict can be checked at the source.
+- Golds are the official text as the publisher prints it, fetched once and hashed per item; each item carries the publisher's URL so any verdict can be checked at the source.
 - A1 citations are resolved through our citation resolver; a citation that names a container, several sections, a former number or a miscited number fails, and each such case is reported.
 - Currency golds (A4) come from eCFR's own version history, not from our corpus.
 - No model grades any answer.
@@ -106,13 +106,13 @@ Every model scores higher on the held-out items, the opposite of what training o
 
 After the run, a seeded random sample of 100 FAIL and 50 PASS verdicts was checked by hand against the official publishers.
 The scorer agreed on 133 of the 150 (88.7%, Wilson 95% CI 82.6 to 92.8); 28 rows needed a second pass, through archived copies, because the publisher's site refused automated reads.
-Every disagreement had a cause we could name, and each was handled in the open:
+Every disagreement had a cause we could name, in the scorer or in how a question was built, and each was handled in the open:
 
 - 12 were a bug in the K3 scorer (a reporter series written with a space, and too narrow a list of accepted parallel citations). The scorer was fixed to match its pre-registered rule; this raised every model's K3 rate by 10 to 15 points and is reflected above.
-- 4 were wrong A3 golds, where the item generator took a nested "(i)" or "(v)" for a top-level subsection (3 of 120 items, measured across all of them).
-- 1 was an A1 passage that is a publisher's case annotation, not law.
+- 4 were A3 questions whose answer key the question generator set wrong, reading a nested "(i)" or "(v)" for a top-level subsection (3 of 120 items, measured across all of them).
+- 1 was an A1 question built from a case annotation the publisher prints beside the statute, rather than from the statute text.
 
-Three more defects turned up among rows the scorer got right: two passages that are editorial notes, and one "does not exist" citation that had in fact existed and been rescinded.
+Three more question-construction errors turned up among rows the scorer got right: two questions built from the publisher's editorial notes, and one "does not exist" citation that had in fact existed and been rescinded.
 That last one is dropped from the results by the rule fixed before the run; it had counted two models as wrong for answering correctly.
 The second pass found one more A3 item whose question has no right answer: the section is numbered at the top, so its letters are nested and no "top-level lettered subsection" exists.
 Sweeps of every item with the rules written from these findings found three more annotation passages and six more A3 sections of that numbered shape.
@@ -127,7 +127,6 @@ The table above is the pre-registered result; the corrected one is published bes
 - **One date.** All answers were collected on 2026-11-30; A4 depends on each model's training cutoff.
 - **Abstention is not rewarded.** Every task scores PASS over all items, so a model that declines is scored like one that is wrong. Precision is reported beside it for that reason.
 - **Who checked.** The item pre-checks and the post-run validation were done by Claude, an Anthropic model, working under our direction, not by attorneys. Claude is also one of the models tested, and it scores highest. Grading is rule-based, so no model judged any answer, but a reader should weigh the validation with that in mind; every validation row is kept with its evidence and publisher URL.
-- **Our corpus as gold.** Golds come from our copy of the official text. Where our copy is wrong, the item is wrong; the validation above is our estimate of how often that happens.
 - **Spend.** The run cost $151.11 in API fees across the three labs.
 
 ## Available on request

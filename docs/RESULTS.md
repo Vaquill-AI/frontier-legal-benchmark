@@ -9,7 +9,7 @@ Three scorings sit next to the raw answers, all from the same responses and the 
 | --- | --- |
 | `scored/` | **Result of record.** The registered scoring, with the one late negative dropped by the pre-registered rule and the K3 scorer brought in line with its registered rule (both below). |
 | `scored-initial/` | The first scoring, kept unchanged for audit: before the hand validation. |
-| `scored-corrected/` | A corrected analysis, NOT pre-registered: the validation's gold defects fixed through `build_r2/gold_corrections.jsonl`. |
+| `scored-corrected/` | A corrected analysis, NOT pre-registered: the validation's question-construction errors fixed through `build_r2/gold_corrections.jsonl`. |
 
 ## Setup
 
@@ -84,12 +84,12 @@ Every disagreement traces to one of three defects, and each is now handled:
 The A3 defect was then measured across all 120 A3 items, with each section's text checked against the item's `text_sha256`: exactly 3 golds are wrong (A3_pinpoint-0298, -0313, -0723), the three the sample found.
 `make_items.top_level_blocks` now accepts a letter only when it continues the run of top-level letters (`test_frontier_lab_top_level_blocks.py`).
 
-Rows the scorer scored correctly still exposed three gold defects:
+Rows the scorer scored correctly still exposed three question-construction errors:
 
 - A5_verify-0927 and A5_verify-0939: the passage is editorial matter (a Pennsylvania "References in Text" note, a South Carolina "Notes to 1994 Amendment"). Dropped in the corrected analysis.
 - C_status-1002: the gold says Ohio Admin. Code 3301-11-06 never existed, but it was rescinded, so it did exist. Under the pre-registered rule a negative judged wrong after the run is dropped at scoring, never re-asked, so it is dropped from the result of record. Claude (3 passes) and GPT (2) had been marked FAIL for answering correctly. The evidence is Cornell LII's copy; codes.ohio.gov did not answer. The verdict is in `build_r2/hand_check_verdicts_post_run.csv`, apart from the registered verdicts file.
 
-The second pass found one more gold defect where the scorer's FAIL still stood: A3_pinpoint-0225 (OAR 839-010-0140) is numbered at the top, "(1)", "(2)", with its letters nested, so the "top-level lettered subsection" the question asks for does not exist.
+The second pass found one more question-construction error where the scorer's FAIL still stood: A3_pinpoint-0225 (OAR 839-010-0140) is numbered at the top, "(1)", "(2)", with its letters nested, so the "top-level lettered subsection" the question asks for does not exist.
 A sweep of all 120 A3 items found 7 sections of that shape (Oregon, Wisconsin, Kentucky, Georgia, Michigan); they are dropped in the corrected analysis, and `top_level_blocks` now refuses them.
 
 Some checked rows rest on a secondary copy (Cornell LII, Wayback snapshots, a municipal copy of the Arkansas Constitution, oregon.public.law) or a search snippet rather than the publisher page, and the K3 checks rest on CourtListener citation lookups.
