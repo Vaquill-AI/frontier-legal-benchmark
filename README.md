@@ -1,111 +1,126 @@
 # How well do AI models know US law?
 
-We tested the top AI model from three companies, OpenAI, Anthropic and Google, on 1,402 questions about United States law.
-The models could not search the internet or use any tools.
-They had to answer from what they already know, like an exam without notes.
+**In one line:** from memory, the top models differ widely and do worst on laws that changed recently; with web search, simple lookups of the law are nearly solved.
 
-Every answer was graded by fixed rules against the official text of the law.
-No AI model graded any answer.
-We wrote down all the rules, and locked the questions, before any model saw them.
+We tested the top AI model from OpenAI, Anthropic and Google on **1,402 questions about United States law**, first from memory, then on a smaller sample with web search turned on.
+Every answer was graded by fixed rules against the official text of the law, and no AI model graded any answer.
+We locked the questions and the rules before any model saw them.
 
-Answers were collected on November 30, 2026.
-Before this, we ran a smaller trial on November 19 to test the method. It is not published here, and the planning documents call it "round 1".
+> **Who made this.** [Vaquill](https://vaquill.ai), a legal data lab for AI.
+> We sell US statutes, regulations and court decisions to AI developers, so we have an interest in how well AI models know the law.
+> That is why we locked every rule before the test and publish every answer and grade, so anyone can check our work.
 
-**Who made this.** This test was made by [Vaquill](https://vaquill.ai), a legal data lab for AI.
-We sell US statutes, regulations and court decisions to AI developers, so we have an interest in how well AI models know the law.
-That is why we locked every rule before the test and publish every answer and grade, so anyone can check our work.
+## At a glance
 
-## The short version
+**From memory (the main test).** No internet, no search, no tools: like an exam without notes.
+
+| Model | Statute score | Case-law score |
+| --- | --- | --- |
+| Claude Fable 5.2 (Anthropic) | **70.6** (67.4 to 73.8) | **37.3** (33.1 to 41.5) |
+| GPT 6.2 Astra (OpenAI) | 48.8 (45.4 to 52.2) | 30.7 (26.9 to 34.6) |
+| Gemini 4 Carbon (Google) | 39.6 (37.1 to 42.1) | 27.6 (24.2 to 30.9) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/headline-dark.svg">
   <img alt="Statute score: Claude Fable 5.2 70.6, GPT 6.2 Astra 48.8, Gemini 4 Carbon 39.6. Case-law score: 37.3, 30.7, 27.6." src="charts/headline-light.svg">
 </picture>
 
-| Model | Statute score | Case-law score |
+Scores are out of 100, and the range in brackets shows how far a score could move by chance.
+Claude is first, GPT second and Gemini third on both scores, and every gap is too large to be chance.
+
+**With web search turned on (a 67-question sample).** The same models, each with its own company's web search.
+
+| Model | Without search | With search |
 | --- | --- | --- |
-| Claude Fable 5.2 (Anthropic) | **70.6** (range 67.4 to 73.8) | **37.3** (range 33.1 to 41.5) |
-| GPT 6.2 Astra (OpenAI) | 48.8 (range 45.4 to 52.2) | 30.7 (range 26.9 to 34.6) |
-| Gemini 4 Carbon (Google) | 39.6 (range 37.1 to 42.1) | 27.6 (range 24.2 to 30.9) |
+| GPT 6.2 Astra | 44.8% | **100%** (67 of 67) |
+| Gemini 4 Carbon | 37.3% | **98.5%** (66 of 67) |
+| Claude Fable 5.2 | 63.7% | **89.6%** (60 of 67) |
 
-Scores are out of 100.
-The **statute score** covers written law: statutes, regulations, court rules and constitutions.
-The **case-law score** covers court decisions.
-The **range** shows how much a score could move by chance (see [Words we use](#words-we-use-and-why)).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/search-dark.svg">
+  <img alt="Percent right on the same 67 questions, without and with web search. Claude 63.7 and 89.6, GPT 44.8 and 100, Gemini 37.3 and 98.5." src="charts/search-light.svg">
+</picture>
 
-Claude is first, GPT second and Gemini third on both scores.
-Every gap between two models is too large to be chance.
+The two views answer different questions.
+From memory, the models differ a lot.
+With search, every question here becomes a lookup of one public government page, and the gaps nearly disappear (see [finding 7](#7-with-web-search-turned-on-the-gaps-nearly-disappear)).
 
 ## What we found
 
-**1. The biggest difference is how often a model says "I don't know".**
-When the models do answer a statute question, they are right about equally often: Claude 84% of the time, GPT 84%, Gemini 90%.
-What separates them is how often they decline to answer.
-Claude declines 5% of the time, GPT 30% and Gemini 40%.
-Every question allowed "I don't know", and these declines are the models' own choice.
-If a wrong answer costs a point and "I don't know" costs nothing, Claude still leads (45.9), but GPT (24.2) and Gemini (19.8) are too close to separate.
-That second count is an extra view we added after the test, so it does not replace the official score (see [docs/RESULTS.md](docs/RESULTS.md#how-the-models-answer)).
+### 1. The biggest difference is how often a model says "I don't know"
 
-**2. Recent changes in the law are the hardest thing we tested.**
-We took federal regulations that changed after January 1, 2025, and blanked out the one number that changed.
-The best model filled in today's number 44% of the time.
-The most common mistake, for every model, was giving the old number from before the change.
+When the models do answer a statute question, they are right about equally often.
+What separates them is how often they decline.
 
-**3. Models struggle to spot a quote attached to the wrong law.**
-We paired quotes with legal citations; some pairs were wrong, usually quoting the section next door.
-Asked whether each quote really comes from the cited law, Claude was right 88% of the time, GPT 80% and Gemini 52%.
-
-**4. Models rarely invent a court case.**
-Asked whether a case citation is real, the models mostly said "I don't know".
-In the whole test, only one answer called a made-up case real.
-
-**5. Going from a case to its citation is easy. The reverse is hard.**
-Given a case's name, court and year, the models wrote the correct citation 70 to 75% of the time.
-Given only the citation, they named the right court and year just 10 to 29% of the time.
-
-**6. We found no sign the models had seen our questions before.**
-We kept 405 questions secret.
-If a model had been trained on our public questions, it would score higher on them than on the secret ones.
-Every model did slightly better on the secret questions instead.
-
-**7. With web search turned on, the gaps nearly disappear.**
-After the main test, we asked a smaller sample of 67 questions again, once, with each company's own web search turned on.
-This was not part of the plan, and the sample is small.
-
-| Model | Right with search | Right without search, same questions |
+| Model | Right when it answers | Says "I don't know" |
 | --- | --- | --- |
-| GPT 6.2 Astra | 100% (67 of 67) | 44.8% |
-| Gemini 4 Carbon | 98.5% (66 of 67) | 37.3% |
-| Claude Fable 5.2 | 89.6% (60 of 67) | 63.7% |
-
-Claude's lower figure comes mostly from the "Quote the law" questions: with search on, its search tool limits how much of a web page it may quote word for word, so it declined 4 of the 8.
-Every question in this test has one answer printed on a public government page, so with search most of them become a lookup.
-The closed-book test measures what a model knows by itself, and this sample shows how much search can make up for (see [docs/RESULTS.md](docs/RESULTS.md#with-web-search-turned-on)).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="charts/tasks-dark.svg">
-  <img alt="Score on each kind of question, by model" src="charts/tasks-light.svg">
-</picture>
+| Claude Fable 5.2 | 84% | 5% |
+| GPT 6.2 Astra | 84% | 30% |
+| Gemini 4 Carbon | 90% | 40% |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/answer-mix-dark.svg">
   <img alt="Statute questions. Right: 79.0, 58.2, 52.8. Wrong: 14.9, 11.4, 6.0. Said I don't know: 4.6, 29.9, 40.4." src="charts/answer-mix-light.svg">
 </picture>
 
+Every question allowed "I don't know", and the declines are the models' own choice.
+If a wrong answer costs a point and "I don't know" costs nothing, Claude still leads (45.9), but GPT (24.2) and Gemini (19.8) are too close to separate.
+That count is an extra view added after the test, not a replacement for the official score ([details](docs/RESULTS.md#how-the-models-answer)).
+
+### 2. Recent changes in the law are the hardest thing we tested
+
+We took federal regulations that changed after January 1, 2025, and blanked out the one number that changed.
+The best model filled in today's number 44% of the time.
+The most common mistake, for every model, was the old number from before the change: learned correctly, but out of date.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/currency-dark.svg">
   <img alt="Recently changed regulations. Today's number: 44.2, 17.3, 3.0. The old number: 28.6, 30.7, 19.5." src="charts/currency-light.svg">
 </picture>
+
+### 3. Models struggle to spot a quote attached to the wrong law
+
+We paired quotes with legal citations, and some pairs were wrong, usually quoting the section next door.
+That is the mistake an AI model actually makes when it drafts a legal document.
+Judging one quote at a time, Claude was right 88% of the time, GPT 80% and Gemini 52%.
+
+### 4. Models rarely invent a court case
+
+Asked whether a case citation is real, the models mostly said "I don't know".
+In the whole test, only one answer called a made-up case real.
+
+### 5. Going from a case to its citation is easy. The reverse is hard
+
+| Direction | Right |
+| --- | --- |
+| Name, court and year → citation | 70 to 75% |
+| Citation → court and year | 10 to 29% |
+
+### 6. No sign the models had seen our questions before
+
+We kept 405 questions secret.
+A model trained on our public questions would score higher on them than on the secret ones.
+Every model did slightly better on the secret questions instead.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/contamination-dark.svg">
   <img alt="Statute score on public and secret questions: Claude 69.0 and 74.6, GPT 47.6 and 51.8, Gemini 38.4 and 42.4." src="charts/contamination-light.svg">
 </picture>
 
+### 7. With web search turned on, the gaps nearly disappear
+
+After the main test, we asked 67 of the questions again, once, with each company's own web search turned on.
+This was not part of the plan, and the sample is small, so it shows the size of the effect, not a ranking.
+
+- Every question in this test has one answer printed on a public government page, so with search most of them become a lookup.
+- Claude's lower figure comes mostly from "Quote the law": with search on, its search tool limits how much of a web page it may quote word for word, so it declined 4 of the 8.
+- Google's answers did not report which searches were made.
+
+Full numbers, by kind of question, are in [docs/RESULTS.md](docs/RESULTS.md#with-web-search-turned-on).
+
 ## What we asked
 
-There are nine kinds of question.
-Questions come from every US state and territory and from federal law, with at least 8 for each place.
+Nine kinds of question, from every US state and territory and from federal law, with at least 8 questions for each place.
 
 | Kind of question | How many | What we asked | Counted right when |
 | --- | --- | --- | --- |
@@ -119,69 +134,82 @@ Questions come from every US state and territory and from federal law, with at l
 | K2. Who decided it? | 98 | This case is real. Which court decided it, and in what year? | Both court and year are right |
 | K3. Give the citation | 100 | Here is a case's name, court and year. What is its citation? | The citation matches an official one |
 
-The first six kinds (A1 to A5 and C) make up the statute score.
-The last three (K1 to K3) make up the case-law score.
+The first six kinds (A1 to A5 and C) make up the **statute score**, each counted equally.
+The last three (K1 to K3) make up the **case-law score**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/tasks-dark.svg">
+  <img alt="Score on each kind of question, by model" src="charts/tasks-light.svg">
+</picture>
 
 ## How we ran it
 
-- We tested the strongest model each company offered to the public that day: `gpt-6.2-astra`, `claude-fable-5-2` and `gemini-4-carbon`.
-- Each question was sent on its own, with no extra instructions and the companies' default settings.
-- We asked every question three times, because a model can answer differently each time. That gave 12,618 answers.
-- Every question allowed the answer "I don't know".
-- The test cost $151.11 in fees to the three companies.
+| | Main test | Search sample |
+| --- | --- | --- |
+| Models | `claude-fable-5-2`, `gpt-6.2-astra`, `gemini-4-carbon`, the strongest each company offered to the public that day | The same |
+| Tools | None | Each company's own web search |
+| Questions | 1,402, each asked 3 times (12,618 answers) | 67, each asked once |
+| Settings | No extra instructions, default settings, answers up to 16,000 tokens | The same |
+| Date | November 30, 2026 | November 30, 2026 |
+| Cost | $151.11 | About $23 in model fees, plus search fees |
+
+Every question allowed the answer "I don't know".
+Before the main test we ran a smaller trial on November 19 to test the method. It is not published here, and the planning documents call it "round 1".
 
 ## How we checked our grading
 
 Grading by fixed rules is consistent, but a rule can still be wrong.
-So after the test, we picked 150 grades at random and checked each one against the official government source.
+So after the test we picked 150 grades at random and checked each against the official government source.
+Our grade matched **133 of 150 (88.7%)**.
+Each of the other 17 had a cause, and we dealt with it in the open:
 
-Our grade matched the official source 133 times out of 150 (88.7%).
-We traced each of the other 17 to its cause:
+| Mismatches | Cause | What we did |
+| --- | --- | --- |
+| 12 | A bug in the grading code for "Give the citation" | Fixed. The scores above use the fixed code |
+| 4 | Our question generator picked the wrong letter in a "Find the part" question | Fixed in the corrected scoring |
+| 1 | A question built from a court-case note printed beside a statute | Removed in the corrected scoring |
 
-- 12 came from a bug in the grading code for one case-law task. We fixed it, and the scores above use the fixed code.
-- 4 came from our question generator picking the wrong letter in a "Find the part" question.
-- 1 came from a question built from a court-case note printed beside a statute, instead of from the statute itself.
-
-We then removed or fixed every badly built question we could find (16 in all) and scored the test again.
+We then fixed or removed every badly built question we could find (16 in all) and scored the test again.
 Each model's statute score went up about one point (72.1, 49.7 and 40.5), and the order did not change.
-We report the original scores as the official result, because those are the rules we locked in before the test.
-Every change we made after the test is listed in [docs/CHANGES.md](docs/CHANGES.md).
+The original scores stay the official result, because those are the rules we locked in.
+Every change after the test is listed in [docs/CHANGES.md](docs/CHANGES.md).
+
+## Limits of this test
+
+- **Closed book first.** The main test measures what a model remembers, not how well it does research. The search sample shows search closes most of the gaps.
+- **Default settings.** Letting a model think longer could change its score, more for some models than others.
+- **One day.** All answers come from November 30, 2026. Results on recent changes depend on when each model was trained.
+- **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers, and the right-minus-wrong count.
+
+## What's next: questions that are hard to look up
+
+Every question in this test has one answer on one public page, which is what makes it gradable by fixed rules, and also what makes it easy with search.
+Our next test keeps the fixed-rule grading but asks questions that one page cannot answer:
+
+- **The law on a past date.** What did this section say on March 1, 2019?
+- **Where a change came from.** Which act of the legislature changed this section, and when?
+- **Hard-to-reach text.** Rules printed only in scanned agency PDFs or state registers.
+- **How cases treat each other.** Has this decision been overruled or questioned by a later one?
+
+It will be locked in advance and published the same way as this one.
 
 ## Words we use, and why
 
-**Closed book.** The models had no internet, search or tools.
-We chose this because we want to measure what the model itself knows.
-With search turned on, you are partly testing the search engine.
-We did run a small sample with search turned on, reported separately in finding 7.
-
-**Primary law.** The law itself: statutes passed by legislatures, regulations written by agencies, court rules, constitutions and court decisions.
-It does not include commentary about the law.
-
-**Statute score.** The average of the six statute question kinds, each counted equally.
-We count them equally because otherwise "Find the law", with 439 questions, would drown out "Check the quotes", with 40.
-
-**Saying "I don't know" (declining).** We count this as not right.
-A test has to decide, and an answer that is not given does not help anyone.
-To be fair to careful models, we also report how often each model is right when it does answer (finding 1).
-
-**Range.** We asked a sample of all possible questions, so each score could move a little by chance.
-The range shows how far: we are 95% confident the true score is inside it.
-The gaps between models are much larger than these ranges, and a standard statistical test confirms each gap.
-
-**The old number.** When a model gives the number a regulation used before it changed, it learned the law correctly but out of date.
-We count this separately because it is a different kind of mistake from a wrong guess.
-
-**Secret questions.** 405 of the 1,402 questions are never published.
-They let anyone check whether a model was trained on our public questions.
-We will run them for any AI company on request.
-
-**Locked in advance.** Before any model saw a question, we wrote down the questions, the grading rules and the scoring method, and took a digital fingerprint (a hash) of each file.
-This stops anyone, including us, from changing the rules after seeing the results.
-Anyone can check that the main grading file, `score.py`, still matches its fingerprint.
-A few other code files did change after the test, and [docs/CHANGES.md](docs/CHANGES.md) lists each one with the reason.
-The fingerprint of the question files covers the secret questions too, so an independent reviewer can check it on request.
+| Word | What it means |
+| --- | --- |
+| **Closed book** | No internet, search or tools. We want to measure what the model itself knows, because with search you are partly testing the search engine. The search sample is reported separately. |
+| **Primary law** | The law itself: statutes, regulations, court rules, constitutions and court decisions. Not commentary about the law. |
+| **Statute score** | The average of the six statute kinds, each counted equally, so "Find the law" (439 questions) does not drown out "Check the quotes" (40). |
+| **"I don't know"** | Counted as not right. A test has to decide, and an answer not given does not help anyone. To be fair to careful models, we also report how often each is right when it answers. |
+| **Range** | We asked a sample of all possible questions, so a score could move a little by chance. We are 95% confident the true score is inside the range. The gaps between models are much larger, and a standard statistical test confirms each one. |
+| **The old number** | A regulation's number from before it changed. The model learned the law correctly but out of date, which is a different mistake from a wrong guess. |
+| **Secret questions** | 405 of the 1,402 questions are never published, so anyone can check whether a model was trained on the public ones. We will run them for any AI company on request. |
+| **Locked in advance** | Before any model saw a question, we wrote down the questions, the grading rules and the scoring method, and took a fingerprint (a hash) of each file. Anyone can check that the main grading file, `score.py`, still matches. Other code files that changed after the test are listed in [docs/CHANGES.md](docs/CHANGES.md). The question fingerprints cover the secret questions too, so an independent reviewer can check them on request. |
 
 ## What is in this repository
+
+<details>
+<summary>Files and folders</summary>
 
 | Where | What |
 | --- | --- |
@@ -195,18 +223,21 @@ The fingerprint of the question files covers the secret questions too, so an ind
 | `data/gold_corrections.public.jsonl` | The question fixes used in the corrected scoring |
 | `data/source_check/` | Checks of the fake and repealed laws, made before the test |
 | `results/scored/` | The official result. `scored-initial/` is the first scoring, before the bug fix. `scored-corrected/` is the corrected scoring |
-| `results/validation/` | The 150-grade check described above, with the evidence for each |
-| `results/search_sample/` | Totals for the sample run with web search turned on (finding 7) |
+| `results/validation/` | The 150-grade check, with the evidence for each |
+| `results/search_sample/` | Totals for the sample run with web search turned on |
 | `results/headline.json` | The numbers behind the charts |
 | `run/` | Test settings, software versions and costs |
-| `scripts/benchmarks/frontier_lab/` | The code that built the questions, ran the test and graded it |
+| `scripts/benchmarks/frontier_lab/` | The code that built the questions, ran the test, graded it and drew the charts |
 | `tests/` | Tests for the grading code |
-| `charts/` | The charts above, in light and dark versions |
+| `charts/` | The charts above, in light and dark versions, and `share.png` for link previews |
 
 Score summaries cover all 1,402 questions.
 Files that list single questions or answers cover only the 997 public questions, so the secret ones stay secret.
 
-## Running the grading code
+</details>
+
+<details>
+<summary>Running the grading code</summary>
 
 The grading code needs Python and four small packages:
 
@@ -215,14 +246,15 @@ python -m pip install -r requirements-scorer.txt pytest
 PYTHONPATH=. python -m pytest tests/test_frontier_lab_score_run.py tests/test_frontier_lab_score_caselaw.py tests/test_frontier_lab_law_text.py
 ```
 
+To redraw the charts from the published numbers:
+
+```bash
+python scripts/benchmarks/frontier_lab/charts.py .
+```
+
 The code that built the questions uses our own legal database, so it is here to read, not to run.
 
-## Limits of this test
-
-- **No tools.** This measures what a model remembers, not how well it does research. A small sample with web search turned on (finding 7) shows search closes most of the gaps.
-- **Default settings.** Letting a model think longer could change its score, more for some models than others.
-- **One day.** All answers come from November 30, 2026. Results on recent changes depend on when each model was trained.
-- **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers, and the right-minus-wrong count.
+</details>
 
 ## License
 

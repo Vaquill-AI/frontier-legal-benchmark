@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How well do AI models know US law? From memory and with web search" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>How well do AI models know US law? From memory and with web search</title>
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="60.0" y="92.0" font-size="46" fill="#191919" text-anchor="start" font-weight="700">How well do AI models know US law?</text>
+<text x="60.0" y="136.0" font-size="22" fill="#666666" text-anchor="start" font-weight="400">1,402 questions, graded by fixed rules against the official text of the law</text>
+<text x="60.0" y="200.0" font-size="24" fill="#191919" text-anchor="start" font-weight="600">From memory: statute score</text>
+<text x="234.0" y="260.0" font-size="22" fill="#191919" text-anchor="end" font-weight="400">Claude Fable 5.2</text>
+<path d="M250.0,238.0 h212.9 a6,6 0 0 1 6,6 v22.0 a6,6 0 0 1 -6,6 h-212.9 z" fill="#257de0"/>
+<text x="480.9" y="263.0" font-size="24" fill="#191919" text-anchor="start" font-weight="700">70.6</text>
+<text x="234.0" y="334.0" font-size="22" fill="#191919" text-anchor="end" font-weight="400">GPT 6.2 Astra</text>
+<path d="M250.0,312.0 h145.3 a6,6 0 0 1 6,6 v22.0 a6,6 0 0 1 -6,6 h-145.3 z" fill="#f47230"/>
+<text x="413.3" y="337.0" font-size="24" fill="#191919" text-anchor="start" font-weight="700">48.8</text>
+<text x="234.0" y="408.0" font-size="22" fill="#191919" text-anchor="end" font-weight="400">Gemini 4 Carbon</text>
+<path d="M250.0,386.0 h116.6 a6,6 0 0 1 6,6 v22.0 a6,6 0 0 1 -6,6 h-116.6 z" fill="#00b894"/>
+<text x="384.6" y="411.0" font-size="24" fill="#191919" text-anchor="start" font-weight="700">39.6</text>
+<text x="680.0" y="200.0" font-size="24" fill="#191919" text-anchor="start" font-weight="600">With web search (67-question sample)</text>
+<line x1="700.0" y1="230.0" x2="700.0" y2="442.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="700.0" y="466.0" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="910.0" y1="230.0" x2="910.0" y2="442.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="910.0" y="466.0" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="1120.0" y1="230.0" x2="1120.0" y2="442.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="1120.0" y="466.0" font-size="16" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="967.5" y1="255.0" x2="1076.3" y2="255.0" stroke="#257de0" stroke-width="4"/>
+<circle cx="967.5" cy="255.0" r="10" fill="#ffffff" stroke="#257de0" stroke-width="4"/>
+<circle cx="1076.3" cy="255.0" r="10" fill="#257de0"/>
+<text x="967.5" y="237.0" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">64</text>
+<text x="1076.3" y="237.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">90</text>
+<line x1="888.2" y1="329.0" x2="1120.0" y2="329.0" stroke="#f47230" stroke-width="4"/>
+<circle cx="888.2" cy="329.0" r="10" fill="#ffffff" stroke="#f47230" stroke-width="4"/>
+<circle cx="1120.0" cy="329.0" r="10" fill="#f47230"/>
+<text x="888.2" y="311.0" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">45</text>
+<text x="1120.0" y="311.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">100</text>
+<line x1="856.7" y1="403.0" x2="1113.7" y2="403.0" stroke="#00b894" stroke-width="4"/>
+<circle cx="856.7" cy="403.0" r="10" fill="#ffffff" stroke="#00b894" stroke-width="4"/>
+<circle cx="1113.7" cy="403.0" r="10" fill="#00b894"/>
+<text x="856.7" y="385.0" font-size="18" fill="#666666" text-anchor="middle" font-weight="400">37</text>
+<text x="1113.7" y="385.0" font-size="18" fill="#191919" text-anchor="middle" font-weight="700">98</text>
+<circle cx="708.0" cy="500.0" r="7" fill="#ffffff" stroke="#666666" stroke-width="3"/>
+<text x="724.0" y="506.0" font-size="18" fill="#666666" text-anchor="start" font-weight="400">without search</text>
+<circle cx="890.0" cy="500.0" r="7" fill="#666666"/>
+<text x="906.0" y="506.0" font-size="18" fill="#666666" text-anchor="start" font-weight="400">with search</text>
+<line x1="60.0" y1="548.0" x2="1140.0" y2="548.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="60.0" y="590.0" font-size="20" fill="#666666" text-anchor="start" font-weight="400">Claude Fable 5.2, GPT 6.2 Astra, Gemini 4 Carbon. November 30, 2026</text>
+<text x="1140.0" y="590.0" font-size="20" fill="#191919" text-anchor="end" font-weight="600">Vaquill frontier legal benchmark</text>
+</svg>
