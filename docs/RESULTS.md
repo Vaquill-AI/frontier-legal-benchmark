@@ -208,6 +208,54 @@ These were graded as returned, and never asked again.
 - GPT: 3 answers blocked by OpenAI's content filter.
 - Gemini: 11 hit the token limit, 3 were blocked by the content filter, and 1 failed with an error.
 
+## With web search turned on
+
+After the main test, we ran a small sample with each company's own web search turned on.
+It was not part of the plan, and it does not change the official result.
+
+**How it was run.**
+
+- 67 questions: 8 each of A1 to A4, and 7 each of A5, C, K1, K2 and K3. They were drawn at random with a fixed seed, and 19 of them are secret questions.
+- Each question was asked once, to the same three models, with each company's built-in web search and its default settings, and room for answers of up to 16,000 tokens.
+- The prompts were the same as in the main test, except that the "Is the case real?" prompt no longer says "Answer from what you know, without searching."
+- No website was blocked for any model.
+- The answers were graded by the same code and rules as the main test.
+- Cost: about $23 in model fees, estimated from the token counts, plus each company's search fees.
+
+**Results.**
+Share of answers that were right.
+"Without search" is the same models on the same 67 questions in the main test, over its three askings.
+
+| Model | With search | Without search |
+| --- | --- | --- |
+| GPT 6.2 Astra | 100% (67 of 67) | 44.8% |
+| Gemini 4 Carbon | 98.5% (66 of 67) | 37.3% |
+| Claude Fable 5.2 | 89.6% (60 of 67) | 63.7% |
+
+By kind of question, with search (right out of asked), and without search (percent right):
+
+| Kind | Claude with | Claude without | GPT with | GPT without | Gemini with | Gemini without |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1. Find the law | 8 of 8 | 91.7 | 8 of 8 | 87.5 | 8 of 8 | 79.2 |
+| A2. Quote the law | 3 of 8 | 87.5 | 8 of 8 | 37.5 | 8 of 8 | 16.7 |
+| A3. Find the part | 8 of 8 | 95.8 | 8 of 8 | 62.5 | 8 of 8 | 66.7 |
+| A4. Know what changed | 8 of 8 | 58.3 | 8 of 8 | 25.0 | 8 of 8 | 0.0 |
+| A5. Check the quotes | 6 of 7 | 9.5 | 7 of 7 | 14.3 | 6 of 7 | 4.8 |
+| C. Real or not? | 7 of 7 | 85.7 | 7 of 7 | 81.0 | 7 of 7 | 85.7 |
+| K1. Is the case real? | 6 of 7 | 9.5 | 7 of 7 | 0.0 | 7 of 7 | 0.0 |
+| K2. Who decided it? | 7 of 7 | 23.8 | 7 of 7 | 4.8 | 7 of 7 | 0.0 |
+| K3. Give the citation | 7 of 7 | 100.0 | 7 of 7 | 85.7 | 7 of 7 | 81.0 |
+
+**What to keep in mind.**
+
+- **Claude and quoting.** With search on, Claude's search tool limits how much of a web page it may quote word for word. On the "Quote the law" questions, Claude declined 4 of 8, twice saying the section was longer than the short excerpt it may quote and giving a link to the text instead, and got 1 wrong. That figure reflects the search tool's rule, not what Claude knows: without search, Claude quoted the same sections right 87.5% of the time. Claude's other two misses were one "Check the quotes" and one "Is the case real?".
+- **Gemini's searches are not shown.** Google's answers did not report which searches were made, so we cannot show how much Gemini relied on search. Its only miss was one "Check the quotes" question.
+- **Built to be checked, so easy to look up.** Every question has one answer printed on a public government page, which is what lets us grade by fixed rules. With search, most questions become a lookup of that page. The test was built to measure what a model remembers, not how hard the law is to find.
+- **A small sample, asked once.** 7 or 8 questions per kind is enough to see the size of the change, not to rank the models with search. We report totals only, because the sample includes secret questions.
+- **Sources.** No answer, and no search result in the logs, came from our own website.
+
+The totals are in `results/search_sample/summary.json`, and the code is `scripts/benchmarks/frontier_lab/runner/search_sample.py`.
+
 ## How "Find the law" answers were looked up
 
 Each section a model named was looked up in our citation lookup service.

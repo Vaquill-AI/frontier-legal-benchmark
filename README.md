@@ -68,6 +68,20 @@ We kept 405 questions secret.
 If a model had been trained on our public questions, it would score higher on them than on the secret ones.
 Every model did slightly better on the secret questions instead.
 
+**7. With web search turned on, the gaps nearly disappear.**
+After the main test, we asked a smaller sample of 67 questions again, once, with each company's own web search turned on.
+This was not part of the plan, and the sample is small.
+
+| Model | Right with search | Right without search, same questions |
+| --- | --- | --- |
+| GPT 6.2 Astra | 100% (67 of 67) | 44.8% |
+| Gemini 4 Carbon | 98.5% (66 of 67) | 37.3% |
+| Claude Fable 5.2 | 89.6% (60 of 67) | 63.7% |
+
+Claude's lower figure comes mostly from the "Quote the law" questions: with search on, its search tool limits how much of a web page it may quote word for word, so it declined 4 of the 8.
+Every question in this test has one answer printed on a public government page, so with search most of them become a lookup.
+The closed-book test measures what a model knows by itself, and this sample shows how much search can make up for (see [docs/RESULTS.md](docs/RESULTS.md#with-web-search-turned-on)).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/tasks-dark.svg">
   <img alt="Score on each kind of question, by model" src="charts/tasks-light.svg">
@@ -138,6 +152,7 @@ Every change we made after the test is listed in [docs/CHANGES.md](docs/CHANGES.
 **Closed book.** The models had no internet, search or tools.
 We chose this because we want to measure what the model itself knows.
 With search turned on, you are partly testing the search engine.
+We did run a small sample with search turned on, reported separately in finding 7.
 
 **Primary law.** The law itself: statutes passed by legislatures, regulations written by agencies, court rules, constitutions and court decisions.
 It does not include commentary about the law.
@@ -181,6 +196,7 @@ The fingerprint of the question files covers the secret questions too, so an ind
 | `data/source_check/` | Checks of the fake and repealed laws, made before the test |
 | `results/scored/` | The official result. `scored-initial/` is the first scoring, before the bug fix. `scored-corrected/` is the corrected scoring |
 | `results/validation/` | The 150-grade check described above, with the evidence for each |
+| `results/search_sample/` | Totals for the sample run with web search turned on (finding 7) |
 | `results/headline.json` | The numbers behind the charts |
 | `run/` | Test settings, software versions and costs |
 | `scripts/benchmarks/frontier_lab/` | The code that built the questions, ran the test and graded it |
@@ -203,7 +219,7 @@ The code that built the questions uses our own legal database, so it is here to 
 
 ## Limits of this test
 
-- **No tools.** This measures what a model remembers, not how well it does research.
+- **No tools.** This measures what a model remembers, not how well it does research. A small sample with web search turned on (finding 7) shows search closes most of the gaps.
 - **Default settings.** Letting a model think longer could change its score, more for some models than others.
 - **One day.** All answers come from November 30, 2026. Results on recent changes depend on when each model was trained.
 - **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers, and the right-minus-wrong count.

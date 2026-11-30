@@ -83,6 +83,12 @@ We added a second count that takes a point off for each wrong answer and nothing
 It was not in the plan, so it is shown as an extra view and never in place of the official score.
 The code is `scripts/benchmarks/frontier_lab/right_minus_wrong.py`.
 
+**11. A small sample with web search turned on.**
+After the test, we asked 67 of the questions once more, with each company's own web search turned on.
+It was not in the plan, so it is reported separately and does not change the official result.
+The "Is the case real?" prompt dropped its "without searching" sentence for this run; nothing else in the prompts changed.
+The results are in [RESULTS.md](RESULTS.md#with-web-search-turned-on), and the code is `scripts/benchmarks/frontier_lab/runner/search_sample.py`, a new file.
+
 ## Code that differs from the locked fingerprints
 
 The plan recorded a fingerprint of each code file.

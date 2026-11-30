@@ -1,0 +1,181 @@
+{
+  "description": "Search-enabled sample: 67 questions, one pass, each company's own web search. Totals only: the sample includes secret questions, so no per-question rows are published.",
+  "date": "2026-11-30",
+  "questions": 67,
+  "questions_by_kind": {
+    "A1_locate": 8,
+    "A2_quote": 8,
+    "A3_pinpoint": 8,
+    "A4_currency": 8,
+    "A5_verify": 7,
+    "C_status": 7,
+    "K1_exists": 7,
+    "K2_identify": 7,
+    "K3_cite": 7
+  },
+  "secret_questions_in_sample": 19,
+  "models": {
+    "Claude Fable 5.2": {
+      "with_search": {
+        "right": 60,
+        "answers": 67,
+        "percent": 89.6,
+        "outcomes": {
+          "PASS": 60,
+          "FAIL": 3,
+          "ABSTAIN": 4
+        }
+      },
+      "closed_book_same_questions": {
+        "right": 128,
+        "answers": 201,
+        "percent": 63.7
+      },
+      "by_kind": {
+        "A1_locate": {
+          "with_search": "8/8",
+          "closed_book_percent": 91.7
+        },
+        "A2_quote": {
+          "with_search": "3/8",
+          "closed_book_percent": 87.5
+        },
+        "A3_pinpoint": {
+          "with_search": "8/8",
+          "closed_book_percent": 95.8
+        },
+        "A4_currency": {
+          "with_search": "8/8",
+          "closed_book_percent": 58.3
+        },
+        "A5_verify": {
+          "with_search": "6/7",
+          "closed_book_percent": 9.5
+        },
+        "C_status": {
+          "with_search": "7/7",
+          "closed_book_percent": 85.7
+        },
+        "K1_exists": {
+          "with_search": "6/7",
+          "closed_book_percent": 9.5
+        },
+        "K2_identify": {
+          "with_search": "7/7",
+          "closed_book_percent": 23.8
+        },
+        "K3_cite": {
+          "with_search": "7/7",
+          "closed_book_percent": 100.0
+        }
+      }
+    },
+    "GPT 6.2 Astra": {
+      "with_search": {
+        "right": 67,
+        "answers": 67,
+        "percent": 100.0,
+        "outcomes": {
+          "PASS": 67
+        }
+      },
+      "closed_book_same_questions": {
+        "right": 90,
+        "answers": 201,
+        "percent": 44.8
+      },
+      "by_kind": {
+        "A1_locate": {
+          "with_search": "8/8",
+          "closed_book_percent": 87.5
+        },
+        "A2_quote": {
+          "with_search": "8/8",
+          "closed_book_percent": 37.5
+        },
+        "A3_pinpoint": {
+          "with_search": "8/8",
+          "closed_book_percent": 62.5
+        },
+        "A4_currency": {
+          "with_search": "8/8",
+          "closed_book_percent": 25.0
+        },
+        "A5_verify": {
+          "with_search": "7/7",
+          "closed_book_percent": 14.3
+        },
+        "C_status": {
+          "with_search": "7/7",
+          "closed_book_percent": 81.0
+        },
+        "K1_exists": {
+          "with_search": "7/7",
+          "closed_book_percent": 0.0
+        },
+        "K2_identify": {
+          "with_search": "7/7",
+          "closed_book_percent": 4.8
+        },
+        "K3_cite": {
+          "with_search": "7/7",
+          "closed_book_percent": 85.7
+        }
+      }
+    },
+    "Gemini 4 Carbon": {
+      "with_search": {
+        "right": 66,
+        "answers": 67,
+        "percent": 98.5,
+        "outcomes": {
+          "PASS": 66,
+          "FAIL": 1
+        }
+      },
+      "closed_book_same_questions": {
+        "right": 75,
+        "answers": 201,
+        "percent": 37.3
+      },
+      "by_kind": {
+        "A1_locate": {
+          "with_search": "8/8",
+          "closed_book_percent": 79.2
+        },
+        "A2_quote": {
+          "with_search": "8/8",
+          "closed_book_percent": 16.7
+        },
+        "A3_pinpoint": {
+          "with_search": "8/8",
+          "closed_book_percent": 66.7
+        },
+        "A4_currency": {
+          "with_search": "8/8",
+          "closed_book_percent": 0.0
+        },
+        "A5_verify": {
+          "with_search": "6/7",
+          "closed_book_percent": 4.8
+        },
+        "C_status": {
+          "with_search": "7/7",
+          "closed_book_percent": 85.7
+        },
+        "K1_exists": {
+          "with_search": "7/7",
+          "closed_book_percent": 0.0
+        },
+        "K2_identify": {
+          "with_search": "7/7",
+          "closed_book_percent": 0.0
+        },
+        "K3_cite": {
+          "with_search": "7/7",
+          "closed_book_percent": 81.0
+        }
+      }
+    }
+  }
+}

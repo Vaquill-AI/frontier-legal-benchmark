@@ -116,6 +116,14 @@ On the statute score, public against secret: Claude 69.0 against 74.6, GPT 47.6 
 Counting every question equally, case law included, the figures are 68.5 against 71.6, 51.5 against 52.9 and 46.2 against 48.3 (from the first scoring, before the bug fix described below).
 Every model does better on the secret questions, the opposite of what training on the public ones would cause.
 
+**7. With web search turned on, the gaps nearly disappear.**
+After the main test, we asked a sample of 67 questions once more, with each company's own web search turned on.
+This was not part of the plan.
+On those questions, GPT was right 100% of the time with search (44.8% without), Gemini 98.5% (37.3%) and Claude 89.6% (63.7%).
+Claude's lower figure comes mostly from "Quote the law": with search on, its search tool limits how much of a web page it may quote word for word, so it declined 4 of the 8.
+Google's answers did not report which searches were made, and the sample is small, so these figures show the size of the effect, not a ranking.
+Details are in [RESULTS.md](RESULTS.md#with-web-search-turned-on).
+
 ## How the answers are graded
 
 - The correct answers come from the official text of the law as the government publisher prints it. Each one was saved and fingerprinted (hashed) once. Every question links to the publisher's page, so anyone can check a grade at the source.
@@ -146,7 +154,7 @@ The scores at the top of this report are the official result, under the rules lo
 
 ## Limits of this test
 
-- **No tools.** No internet, search or documents. This measures what a model remembers, not how well it does research.
+- **No tools.** No internet, search or documents. This measures what a model remembers, not how well it does research. A small sample with search turned on (finding 7) shows how much search can make up for.
 - **Default settings.** We used each company's default setting for how long a model thinks. A longer setting could change the results, more for some models than others.
 - **One day.** All answers were collected on November 30, 2026. Results on recent changes depend on when each model was trained.
 - **"I don't know" counts as not right.** A model that declines is scored like one that answers wrong. That is why we also report how often each model is right when it answers.

@@ -1,5 +1,7 @@
 # Frontier-lab US legal benchmark, round 2: results
 
+> Edited for publication: the id of one secret question is replaced by "one secret question".
+
 Run 2026-11-30, under the pre-registration in [PLAN.round2.preregistered.md](PLAN.round2.preregistered.md) and its [addendum](PLAN.round2.addendum.md).
 Raw answers: `build_r2/runs/main-20261130T063308Z/` (responses.jsonl and each lab's raw batch files).
 
@@ -98,7 +100,7 @@ Nevada's and Oregon's rule sites stayed unreachable directly; those rows came th
 ## Corrected analysis (not pre-registered)
 
 `scored-corrected/` applies `build_r2/gold_corrections.jsonl`: 3 A3 golds replaced and 13 items dropped, each with its reason.
-The drops: the three found by the validation (A1_locate-0648, A5_verify-0927, A5_verify-0939); three Connecticut case annotations found by sweeping every item with the law-text rules written after it (A1_locate-0167, A1_locate-0378, A5_verify-0934, below); and the 7 A3 items numbered at the top (above).
+The drops: the three found by the validation (A1_locate-0648, A5_verify-0927, A5_verify-0939); three Connecticut case annotations found by sweeping every item with the law-text rules written after it (A1_locate-0167, A1_locate-0378, and one secret question, below); and the 7 A3 items numbered at the top (above).
 As in round 1, the registered table above is the result of record and this is the better estimate.
 
 | Model | Composite (95% CI) | A1 locate (436) | A2 quote (170) | A3 pinpoint (113) | A4 currency (77) | A5 verify (37) | C status (265) |
