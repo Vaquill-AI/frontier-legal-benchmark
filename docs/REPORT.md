@@ -79,6 +79,12 @@ Gemini says "I don't know" to 71% of the quote questions and 77% of the recent-c
 For anyone building a product on these models, the score tells you how many useful answers you get.
 The last column tells you how far you can trust an answer you do get.
 
+Every question allowed "I don't know", and each decline is the model's own choice.
+As an extra view added after the test, we also counted a point off for each wrong answer and nothing for "I don't know".
+On that count Claude scores 45.9 (range 39.7 to 52.1), GPT 24.2 (18.4 to 30.4) and Gemini 19.8 (16.0 to 23.8).
+Claude still leads, but GPT and Gemini are too close to separate.
+The official score is unchanged.
+
 **2. Recent changes in the law are the hardest thing we tested.**
 For the "Know what changed" questions, we blanked out the one number that changed in a federal regulation since January 2025.
 The best model filled in today's number 44% of the time.
@@ -148,6 +154,7 @@ The scores at the top of this report are the official result, under the rules lo
 
 ## What is available
 
-This repository holds the public questions, every answer and grade, the grading code and its tests, the plan locked in before the test with the fingerprint of every file, and the 150-grade check with its evidence.
+This repository holds the public questions, every answer and grade, the grading code and its tests, the plan locked in before the test ([PLAN.md](PLAN.md)) with the fingerprint of every file, every change made after it ([CHANGES.md](CHANGES.md)), and the 150-grade check with its evidence.
+It was made by Vaquill, a legal data lab for AI that sells US statutes, regulations and court decisions to AI developers.
 The secret questions are not released, so they stay useful for checking whether a model has seen the public ones.
 We will run them for any AI company on request.

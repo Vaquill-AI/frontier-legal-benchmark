@@ -11,6 +11,10 @@ We wrote down all the rules, and locked the questions, before any model saw them
 Answers were collected on November 30, 2026.
 Before this, we ran a smaller trial on November 19 to test the method. It is not published here, and the planning documents call it "round 1".
 
+**Who made this.** This test was made by [Vaquill](https://vaquill.ai), a legal data lab for AI.
+We sell US statutes, regulations and court decisions to AI developers, so we have an interest in how well AI models know the law.
+That is why we locked every rule before the test and publish every answer and grade, so anyone can check our work.
+
 ## The short version
 
 <picture>
@@ -38,6 +42,9 @@ Every gap between two models is too large to be chance.
 When the models do answer a statute question, they are right about equally often: Claude 84% of the time, GPT 84%, Gemini 90%.
 What separates them is how often they decline to answer.
 Claude declines 5% of the time, GPT 30% and Gemini 40%.
+Every question allowed "I don't know", and these declines are the models' own choice.
+If a wrong answer costs a point and "I don't know" costs nothing, Claude still leads (45.9), but GPT (24.2) and Gemini (19.8) are too close to separate.
+That second count is an extra view we added after the test, so it does not replace the official score (see [docs/RESULTS.md](docs/RESULTS.md#how-the-models-answer)).
 
 **2. Recent changes in the law are the hardest thing we tested.**
 We took federal regulations that changed after January 1, 2025, and blanked out the one number that changed.
@@ -124,7 +131,7 @@ We traced each of the other 17 to its cause:
 We then removed or fixed every badly built question we could find (16 in all) and scored the test again.
 Each model's statute score went up about one point (72.1, 49.7 and 40.5), and the order did not change.
 We report the original scores as the official result, because those are the rules we locked in before the test.
-Every change we made after the test is listed in [docs/PREREGISTRATION_ADDENDUM.md](docs/PREREGISTRATION_ADDENDUM.md).
+Every change we made after the test is listed in [docs/CHANGES.md](docs/CHANGES.md).
 
 ## Words we use, and why
 
@@ -154,8 +161,10 @@ They let anyone check whether a model was trained on our public questions.
 We will run them for any AI company on request.
 
 **Locked in advance.** Before any model saw a question, we wrote down the questions, the grading rules and the scoring method, and took a digital fingerprint (a hash) of each file.
-Anyone can check that the files did not change afterwards.
 This stops anyone, including us, from changing the rules after seeing the results.
+Anyone can check that the main grading file, `score.py`, still matches its fingerprint.
+A few other code files did change after the test, and [docs/CHANGES.md](docs/CHANGES.md) lists each one with the reason.
+The fingerprint of the question files covers the secret questions too, so an independent reviewer can check it on request.
 
 ## What is in this repository
 
@@ -163,8 +172,9 @@ This stops anyone, including us, from changing the rules after seeing the result
 | --- | --- |
 | `docs/REPORT.md` | The full report |
 | `docs/RESULTS.md` | Every number, with how it was worked out |
-| `docs/PREREGISTRATION.md` and `docs/preregistration-2026-11-30-round2.json` | The plan and file fingerprints, written before the test |
-| `docs/PREREGISTRATION_ADDENDUM.md` | Every change made after that, and why |
+| `docs/PLAN.md` | The plan, written before the test |
+| `docs/CHANGES.md` | Every change made after that, and why |
+| `docs/original/` | The plan, changes and results exactly as written at the time, with the file fingerprints |
 | `data/items.public.jsonl` | The 997 public questions, with their answers and links to the official source |
 | `data/responses.public.jsonl` | Every model answer to those questions, exactly as returned |
 | `data/gold_corrections.public.jsonl` | The question fixes used in the corrected scoring |
@@ -196,4 +206,11 @@ The code that built the questions uses our own legal database, so it is here to 
 - **No tools.** This measures what a model remembers, not how well it does research.
 - **Default settings.** Letting a model think longer could change its score, more for some models than others.
 - **One day.** All answers come from November 30, 2026. Results on recent changes depend on when each model was trained.
-- **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers.
+- **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers, and the right-minus-wrong count.
+
+## License
+
+The code is under the [MIT License](LICENSE).
+The questions, answers, grades and charts are under [Creative Commons Attribution 4.0](LICENSE-DATA) (CC BY 4.0): you can use them for anything, as long as you credit Vaquill.
+The text of the law quoted in the questions is public law.
+The model answers were written by the companies' models and are shared for research.

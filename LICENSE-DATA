@@ -1,0 +1,15 @@
+The data in this repository (the files under data/, results/ and charts/, and the
+documents under docs/) is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+Copyright (c) 2026 Vaquill
+
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The text of the law quoted in the questions is public law and is not claimed by
+this license. The model answers in data/responses.public.jsonl were produced by
+third-party AI models and are shared for research.
