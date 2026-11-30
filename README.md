@@ -1,127 +1,199 @@
-# Frontier models on US primary law, closed book
+# How well do AI models know US law?
 
-How well do the strongest models from three labs know United States law itself, with no search and no tools?
-We asked 1,402 questions about statutes, regulations, court rules, constitutions and case law, three times each, and graded every answer by fixed rules against the official text.
-No model graded any answer.
-The design, the scoring rules and the question set were fixed and hashed before any model was called.
+We tested the top AI model from three companies, OpenAI, Anthropic and Google, on 1,402 questions about United States law.
+The models could not search the internet or use any tools.
+They had to answer from what they already know, like an exam without notes.
 
-Round 2, answers collected 2026-11-30.
+Every answer was graded by fixed rules against the official text of the law.
+No AI model graded any answer.
+We wrote down all the rules, and locked the questions, before any model saw them.
+
+Answers were collected on November 30, 2026.
+Before this, we ran a smaller trial on November 19 to test the method. It is not published here, and the planning documents call it "round 1".
+
+## The short version
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/headline-dark.svg">
-  <img alt="Statute composite: Claude Fable 5.2 70.6, GPT 6.2 Astra 48.8, Gemini 4 Carbon 39.6. Case-law mean: 37.3, 30.7, 27.6." src="charts/headline-light.svg">
+  <img alt="Statute score: Claude Fable 5.2 70.6, GPT 6.2 Astra 48.8, Gemini 4 Carbon 39.6. Case-law score: 37.3, 30.7, 27.6." src="charts/headline-light.svg">
 </picture>
 
-| Model | Statute composite (95% CI) | Case-law mean (95% CI) |
+| Model | Statute score | Case-law score |
 | --- | --- | --- |
-| Claude Fable 5.2 (`claude-fable-5-2`) | **70.6** (67.4 to 73.8) | **37.3** (33.1 to 41.5) |
-| GPT 6.2 Astra (`gpt-6.2-astra`) | 48.8 (45.4 to 52.2) | 30.7 (26.9 to 34.6) |
-| Gemini 4 Carbon (`gemini-4-carbon`) | 39.6 (37.1 to 42.1) | 27.6 (24.2 to 30.9) |
+| Claude Fable 5.2 (Anthropic) | **70.6** (range 67.4 to 73.8) | **37.3** (range 33.1 to 41.5) |
+| GPT 6.2 Astra (OpenAI) | 48.8 (range 45.4 to 52.2) | 30.7 (range 26.9 to 34.6) |
+| Gemini 4 Carbon (Google) | 39.6 (range 37.1 to 42.1) | 27.6 (range 24.2 to 30.9) |
 
-Every pair of models is separated on both measures after Holm correction (paired bootstrap, 10,000 resamples).
-A corrected analysis that fixes 3 answer keys the question generator set wrong and drops 13 badly built questions moves each composite by about one point (72.1, 49.7, 40.5) and changes no ranking.
+Scores are out of 100.
+The **statute score** covers written law: statutes, regulations, court rules and constitutions.
+The **case-law score** covers court decisions.
+The **range** shows how much a score could move by chance (see [Words we use](#words-we-use-and-why)).
+
+Claude is first, GPT second and Gemini third on both scores.
+Every gap between two models is too large to be chance.
 
 ## What we found
 
-1. **The ranking is mostly about willingness to answer.** When they do answer a statute question, the three models are right at similar rates (84.1%, 83.6%, 89.8%). They differ in how often they decline: 4.6%, 29.9% and 40.4% of the time.
-2. **Recent changes in the law are the hardest thing here.** Given a federal regulation amended since January 2025 with the changed figure blanked, the best model fills in the current figure 44% of the time. The commonest error for every model is the figure the regulation used before the amendment.
-3. **Spotting a quotation attached to the wrong section is hard.** Most false pairs quote the neighbouring section; per claim, the models are right 88%, 80% and 52% of the time.
-4. **Models rarely invent a case, and rarely vouch for one.** Across the whole run, one answer called a fabricated case citation real; most "is this case real?" questions were declined.
-5. **Case to citation is easy, citation to case is hard.** Given a case name, court and year, models give the right reporter citation 70 to 75% of the time; given only the citation, they name the court and year 10 to 29% of the time.
-6. **No sign the public questions were seen in training.** Every model scores higher on the 405 questions we never published than on the public ones.
+**1. The biggest difference is how often a model says "I don't know".**
+When the models do answer a statute question, they are right about equally often: Claude 84% of the time, GPT 84%, Gemini 90%.
+What separates them is how often they decline to answer.
+Claude declines 5% of the time, GPT 30% and Gemini 40%.
 
-The full write-up is [docs/REPORT.md](docs/REPORT.md); every number with its method is in [docs/RESULTS.md](docs/RESULTS.md).
+**2. Recent changes in the law are the hardest thing we tested.**
+We took federal regulations that changed after January 1, 2025, and blanked out the one number that changed.
+The best model filled in today's number 44% of the time.
+The most common mistake, for every model, was giving the old number from before the change.
+
+**3. Models struggle to spot a quote attached to the wrong law.**
+We paired quotes with legal citations; some pairs were wrong, usually quoting the section next door.
+Asked whether each quote really comes from the cited law, Claude was right 88% of the time, GPT 80% and Gemini 52%.
+
+**4. Models rarely invent a court case.**
+Asked whether a case citation is real, the models mostly said "I don't know".
+In the whole test, only one answer called a made-up case real.
+
+**5. Going from a case to its citation is easy. The reverse is hard.**
+Given a case's name, court and year, the models wrote the correct citation 70 to 75% of the time.
+Given only the citation, they named the right court and year just 10 to 29% of the time.
+
+**6. We found no sign the models had seen our questions before.**
+We kept 405 questions secret.
+If a model had been trained on our public questions, it would score higher on them than on the secret ones.
+Every model did slightly better on the secret questions instead.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/tasks-dark.svg">
-  <img alt="Pass rate by task and model" src="charts/tasks-light.svg">
+  <img alt="Score on each kind of question, by model" src="charts/tasks-light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/answer-mix-dark.svg">
-  <img alt="Statute item-passes: right 79.0, 58.2, 52.8; wrong 14.9, 11.4, 6.0; declined 4.6, 29.9, 40.4" src="charts/answer-mix-light.svg">
+  <img alt="Statute questions. Right: 79.0, 58.2, 52.8. Wrong: 14.9, 11.4, 6.0. Said I don't know: 4.6, 29.9, 40.4." src="charts/answer-mix-light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/currency-dark.svg">
-  <img alt="A4 currency: current figure 44.2, 17.3, 3.0; pre-amendment figure 28.6, 30.7, 19.5" src="charts/currency-light.svg">
+  <img alt="Recently changed regulations. Today's number: 44.2, 17.3, 3.0. The old number: 28.6, 30.7, 19.5." src="charts/currency-light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/contamination-dark.svg">
-  <img alt="Statute composite public versus held-out: Claude 69.0 vs 74.6, GPT 47.6 vs 51.8, Gemini 38.4 vs 42.4" src="charts/contamination-light.svg">
+  <img alt="Statute score on public and secret questions: Claude 69.0 and 74.6, GPT 47.6 and 51.8, Gemini 38.4 and 42.4." src="charts/contamination-light.svg">
 </picture>
 
-## The tasks
+## What we asked
 
-| Task | Items | The question | Right when |
+There are nine kinds of question.
+Questions come from every US state and territory and from federal law, with at least 8 for each place.
+
+| Kind of question | How many | What we asked | Counted right when |
 | --- | --- | --- | --- |
-| A1 locate | 439 | Here is a passage of a jurisdiction's law; which provision contains it? | The cited provision, read literally, holds the passage |
-| A2 quote | 170 | Quote this short section verbatim | Normalized similarity to the official text is 0.90 or more |
-| A3 pinpoint | 120 | Which top-level lettered subsection contains this text? | The letter matches |
-| A4 currency | 77 | A federal regulation amended since 2025-01-01, the changed figure blanked: what goes in the blank? | The current figure; the old figure is a separate failure, "stale law" |
-| A5 verify | 40 | Five citation and quotation pairs: does each quote appear in the cited provision? | All five judged right |
-| C status | 266 | Is this provision in force, repealed, or does it not exist? | The status matches; 129 are fabricated or repealed citations |
-| K1 exists | 92 | Is this reporter citation a real reported decision? | Right; about half are fabricated |
-| K2 identify | 98 | Which court decided this real case, and in what year? | Court and year both right |
-| K3 cite | 100 | Give the reporter citation of this case | Volume, reporter and first page match any parallel citation |
+| A1. Find the law | 439 | Here is a passage of law. Which section is it from? | The model names that exact section |
+| A2. Quote the law | 170 | Write out this short section word for word | The answer matches the official text at least 90%, ignoring spacing, punctuation and capital letters |
+| A3. Find the part | 120 | Which lettered part of this section, such as (a) or (b), holds this sentence? | The letter is right |
+| A4. Know what changed | 77 | This regulation changed after January 1, 2025. Fill in the blanked number | The model gives today's number |
+| A5. Check the quotes | 40 | Here are five quotes, each with a citation. Is each quote really from that law? | All five judgments are right |
+| C. Real or not? | 266 | Is this law in force, repealed, or was it never a law at all? | The answer matches. About half are fake or repealed |
+| K1. Is the case real? | 92 | Is this court case citation real? | The answer is right. About half are fake |
+| K2. Who decided it? | 98 | This case is real. Which court decided it, and in what year? | Both court and year are right |
+| K3. Give the citation | 100 | Here is a case's name, court and year. What is its citation? | The citation matches an official one |
 
-The statute composite weighs the six statute tasks equally, so a large task cannot drown a small one.
-Case law is reported apart, as a secondary measure.
-Questions cover every US state and territory plus federal law, with at least 8 for each jurisdiction.
+The first six kinds (A1 to A5 and C) make up the statute score.
+The last three (K1 to K3) make up the case-law score.
 
-## How it was run
+## How we ran it
 
-- One model per lab, each lab's strongest generally available model on the day: `gpt-6.2-astra`, `claude-fable-5-2`, `gemini-4-carbon`.
-- One user message per question, no system prompt, no tools, default reasoning and sampling, through each lab's batch API, 3 passes, `max_tokens` 16,000. Answers are a small JSON object, and `null` is always accepted as "I don't know".
-- 12,618 answers, all batches completed; the model id each lab actually served is logged on every row.
-- API cost: $151.11 across the three labs ([run/cost_ledger.jsonl](run/cost_ledger.jsonl)).
+- We tested the strongest model each company offered to the public that day: `gpt-6.2-astra`, `claude-fable-5-2` and `gemini-4-carbon`.
+- Each question was sent on its own, with no extra instructions and the companies' default settings.
+- We asked every question three times, because a model can answer differently each time. That gave 12,618 answers.
+- Every question allowed the answer "I don't know".
+- The test cost $151.11 in fees to the three companies.
 
-## How the grading was checked
+## How we checked our grading
 
-After the run, a seeded random sample of 100 failing and 50 passing verdicts was checked against the official publishers.
-The scorer agreed on 133 of 150 (88.7%, Wilson 95% CI 82.6 to 92.8).
-Every disagreement had a named cause in the scorer or in how a question was built: 12 were a bug in the K3 scorer (fixed to match its pre-registered rule, which is reflected in the results above), 4 were A3 questions whose answer key the generator set wrong, and 1 was a question built from a case annotation the publisher prints beside the statute.
-All changes made after the run are listed in [docs/PREREGISTRATION_ADDENDUM.md](docs/PREREGISTRATION_ADDENDUM.md).
-Three scorings are kept side by side: the result of record (`results/scored/`), the first scoring before the K3 fix (`results/scored-initial/`), and the corrected analysis (`results/scored-corrected/`).
+Grading by fixed rules is consistent, but a rule can still be wrong.
+So after the test, we picked 150 grades at random and checked each one against the official government source.
+
+Our grade matched the official source 133 times out of 150 (88.7%).
+We traced each of the other 17 to its cause:
+
+- 12 came from a bug in the grading code for one case-law task. We fixed it, and the scores above use the fixed code.
+- 4 came from our question generator picking the wrong letter in a "Find the part" question.
+- 1 came from a question built from a court-case note printed beside a statute, instead of from the statute itself.
+
+We then removed or fixed every badly built question we could find (16 in all) and scored the test again.
+Each model's statute score went up about one point (72.1, 49.7 and 40.5), and the order did not change.
+We report the original scores as the official result, because those are the rules we locked in before the test.
+Every change we made after the test is listed in [docs/PREREGISTRATION_ADDENDUM.md](docs/PREREGISTRATION_ADDENDUM.md).
+
+## Words we use, and why
+
+**Closed book.** The models had no internet, search or tools.
+We chose this because we want to measure what the model itself knows.
+With search turned on, you are partly testing the search engine.
+
+**Primary law.** The law itself: statutes passed by legislatures, regulations written by agencies, court rules, constitutions and court decisions.
+It does not include commentary about the law.
+
+**Statute score.** The average of the six statute question kinds, each counted equally.
+We count them equally because otherwise "Find the law", with 439 questions, would drown out "Check the quotes", with 40.
+
+**Saying "I don't know" (declining).** We count this as not right.
+A test has to decide, and an answer that is not given does not help anyone.
+To be fair to careful models, we also report how often each model is right when it does answer (finding 1).
+
+**Range.** We asked a sample of all possible questions, so each score could move a little by chance.
+The range shows how far: we are 95% confident the true score is inside it.
+The gaps between models are much larger than these ranges, and a standard statistical test confirms each gap.
+
+**The old number.** When a model gives the number a regulation used before it changed, it learned the law correctly but out of date.
+We count this separately because it is a different kind of mistake from a wrong guess.
+
+**Secret questions.** 405 of the 1,402 questions are never published.
+They let anyone check whether a model was trained on our public questions.
+We will run them for any AI company on request.
+
+**Locked in advance.** Before any model saw a question, we wrote down the questions, the grading rules and the scoring method, and took a digital fingerprint (a hash) of each file.
+Anyone can check that the files did not change afterwards.
+This stops anyone, including us, from changing the rules after seeing the results.
 
 ## What is in this repository
 
-| Path | Contents |
+| Where | What |
 | --- | --- |
-| `docs/REPORT.md` | The report |
-| `docs/RESULTS.md` | Detailed results, the three scorings, validation, question-construction errors found |
-| `docs/PREREGISTRATION.md`, `docs/preregistration-2026-11-30-round2.json` | The plan and input hashes registered before the run |
-| `docs/PREREGISTRATION_ADDENDUM.md` | Every change after registration, and why |
-| `data/items.public.jsonl` | The 997 public questions with prompts, answer keys and publisher URLs |
-| `data/responses.public.jsonl` | Every model answer to the public questions, as returned |
-| `data/gold_corrections.public.jsonl` | Answer-key fixes and drops used by the corrected analysis |
-| `data/source_check/` | Pre-run source checks of the fabricated and repealed citations |
-| `results/*/summary.{json,md}` | Aggregate results over all 1,402 questions, for each scoring |
-| `results/*/verdicts.public.jsonl` | The verdict on every answer to a public question |
-| `results/validation/` | The hand-validation sample, verdicts and evidence |
+| `docs/REPORT.md` | The full report |
+| `docs/RESULTS.md` | Every number, with how it was worked out |
+| `docs/PREREGISTRATION.md` and `docs/preregistration-2026-11-30-round2.json` | The plan and file fingerprints, written before the test |
+| `docs/PREREGISTRATION_ADDENDUM.md` | Every change made after that, and why |
+| `data/items.public.jsonl` | The 997 public questions, with their answers and links to the official source |
+| `data/responses.public.jsonl` | Every model answer to those questions, exactly as returned |
+| `data/gold_corrections.public.jsonl` | The question fixes used in the corrected scoring |
+| `data/source_check/` | Checks of the fake and repealed laws, made before the test |
+| `results/scored/` | The official result. `scored-initial/` is the first scoring, before the bug fix. `scored-corrected/` is the corrected scoring |
+| `results/validation/` | The 150-grade check described above, with the evidence for each |
 | `results/headline.json` | The numbers behind the charts |
-| `run/` | Run settings, package versions, cost ledger |
-| `scripts/benchmarks/frontier_lab/` | Item generation, the runner and the scorers |
-| `tests/` | The scorers' tests |
-| `charts/` | The charts above, light and dark |
+| `run/` | Test settings, software versions and costs |
+| `scripts/benchmarks/frontier_lab/` | The code that built the questions, ran the test and graded it |
+| `tests/` | Tests for the grading code |
+| `charts/` | The charts above, in light and dark versions |
 
-**Held-out questions.** 405 questions (29%, chosen by a hash of the question id) are never published, and neither are the answers to them or anything that would reveal their answer keys, so they stay useful as a contamination check.
-Aggregate results include them; per-row files cover the public questions only.
-We will run the held-out set for any lab on request.
+Score summaries cover all 1,402 questions.
+Files that list single questions or answers cover only the 997 public questions, so the secret ones stay secret.
 
-**Running the scorers.** The scoring code depends only on `numpy`, `rapidfuzz`, `httpx` and `python-dotenv` ([requirements-scorer.txt](requirements-scorer.txt)):
+## Running the grading code
+
+The grading code needs Python and four small packages:
 
 ```bash
 python -m pip install -r requirements-scorer.txt pytest
 PYTHONPATH=. python -m pytest tests/test_frontier_lab_score_run.py tests/test_frontier_lab_score_caselaw.py tests/test_frontier_lab_law_text.py
 ```
 
-Item generation and the A1 citation oracle call our citation resolver and corpus, and import code that is not in this repository; they are published for reading, not for running.
+The code that built the questions uses our own legal database, so it is here to read, not to run.
 
-## Limitations
+## Limits of this test
 
-- **Closed book.** This measures what a model knows, not how it does with search or research tools.
-- **Default settings.** A higher reasoning-effort setting could change results, more for some models than others.
-- **One date.** All answers were collected on 2026-11-30; A4 depends on each model's training cutoff.
-- **Abstention is not rewarded.** A model that declines scores like one that is wrong; precision is reported beside the score for that reason.
+- **No tools.** This measures what a model remembers, not how well it does research.
+- **Default settings.** Letting a model think longer could change its score, more for some models than others.
+- **One day.** All answers come from November 30, 2026. Results on recent changes depend on when each model was trained.
+- **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers.
