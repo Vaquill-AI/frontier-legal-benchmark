@@ -78,7 +78,7 @@ def test_cite():
     assert out(K3, '{"citation": null}') == "ABSTAIN"
 
 
-# Found by the round-2 hand validation (K3_cite-0051, K3_cite-0058): the series of a reporter
+# Found by the round-2 validation (K3_cite-0051, K3_cite-0058): the series of a reporter
 # written with a space was read as the page, and the gold subset left out official reporters.
 MATTSON = {
     "task": "K3_cite",

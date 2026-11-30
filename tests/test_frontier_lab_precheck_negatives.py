@@ -1,4 +1,4 @@
-"""Pins the instrument that pre-fills the hand check of the benchmark's negative items.
+"""Pins the instrument that pre-fills the source check of the benchmark's negative items.
 
 Each reading it writes steers a person's verdict on whether a citation exists, so the three
 ways it misread a real publisher page on 2026-11-15 are pinned here.

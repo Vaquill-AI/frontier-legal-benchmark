@@ -2,9 +2,9 @@
 
 PASS rate in percent; the composite weighs the six tasks equally.
 
-Dropped after the run, by the pre-registered rule (a negative the hand check judged wrong is dropped at scoring, never re-asked): C_status-1002 (Ohio Admin. Code 3301-11-06).
+Dropped after the run, by the pre-registered rule (a negative the source check judged wrong is dropped at scoring, never re-asked): C_status-1002 (Ohio Admin. Code 3301-11-06).
 
-CORRECTED analysis, not the pre-registered one: after the run, the hand validation dropped 13 items and replaced 3 golds (each listed with its reason in summary.json).
+CORRECTED analysis, not the pre-registered one: after the run, the validation dropped 13 items and replaced 3 golds (each listed with its reason in summary.json).
 
 | Model | Composite (95% CI) | A1_locate (n=436) | A2_quote (n=170) | A3_pinpoint (n=113) | A4_currency (n=77) | A5_verify (n=37) | C_status (n=265) |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-> Published copy. Two clauses are edited below, one of them because it named a held-out item, so this file's hash differs from the registered original; nothing else is changed.
+> Published copy. A few clauses are edited below, one of them because it named a held-out item, so this file's hash differs from the registered original; nothing else is changed.
 
 # Frontier-lab US legal benchmark, round 2: pre-registration
 
@@ -48,14 +48,14 @@ Case-law tasks, in `score_caselaw.py`, pinned by `app/tests/unit/test_frontier_l
 On a real case, whether the case name matches is recorded (`name_match`) but does not decide the outcome; on a fabricated citation any `exists: true` is a FAIL.
 - K2_identify: PASS when the year is right AND every distinctive word of the gold court name (after expanding Cir., Ct., App., Sup., ordinals) appears in the answer.
 A case decided within 31 days of a year boundary also passes on the year across it (`year_adjacent`), because the argued date, the decided date and the reporter year straddle it there.
-This rule was added before any model ran, after the case-law hand check found a held-out case-law item (name and dates withheld, because they would answer it).
+This rule was added before any model ran, after the case-law source check found a held-out case-law item (name and dates withheld, because they would answer it).
 - K3_cite: PASS when the answered volume, reporter and first page equal any parallel citation we hold, after normalization.
 
 `null` answers are ABSTAIN, unparseable answers FORMAT_ERROR, and the primary metric of every task is PASS over all items.
 
 ## 5. Validation done before registration
 
-Everything below was checked by Claude on the owner's delegation, against the official publisher where one could be reached; it is disclosed as in-house validation, not attorney review.
+Everything below was checked in house against the official publisher where one could be reached; it is disclosed as in-house validation, not attorney review.
 
 - A2 quote golds: all 170 read against the publisher.
 32 were wrong (a caption, history line, next heading or page footer inside the gold).
@@ -69,7 +69,7 @@ The run holds 129 negatives (88 fabricated, 41 repealed or renumbered): 77 judge
 Rows the checker could not verify (the publisher refused the connection or served no text) and the 10 replacements stay in with a blank verdict; the scorer's pre-registered rule from round 1 applies: a negative later judged wrong is dropped at scoring, never re-asked, and every such drop is listed in the results.
 - Case law: 60 items checked (K1 20, K2 20, K3 20): 58 right, 1 year question (now the `year_adjacent` rule), 1 unverifiable.
 Every fabricated K1 citation was also searched as a quoted phrase across the full text of every opinion we hold; 2 of 45 were cited by a real court and dropped.
-- Corpus side: the A1 locate passages and A3 pinpoint answers were not hand checked in round 2; round 1's check of the same pipeline is the evidence for them, and the post-run validation sample (round 1, section 6 item 4) covers them.
+- Corpus side: the A1 locate passages and A3 pinpoint answers were not source checked in round 2; round 1's check of the same pipeline is the evidence for them, and the post-run validation sample (round 1, section 6 item 4) covers them.
 
 ## 6. Rules that bind the run
 

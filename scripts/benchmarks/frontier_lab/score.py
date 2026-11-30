@@ -12,7 +12,7 @@ Outcomes:
 - UNRESOLVED: our resolver could not place the cited provision. Never counted as a
   fabrication, because an oracle gap is not the model's error. `not_held` misses (a well-formed
   citation in a code we hold, to a section we do not hold) are kept apart as
-  UNRESOLVED_NOT_HELD: the fabrication CANDIDATES that the hand validation samples.
+  UNRESOLVED_NOT_HELD: the fabrication CANDIDATES that the validation samples.
 - FORMAT_ERROR: no parseable JSON object of the requested shape.
 
 The primary metric of every task is PASS over all items (any other outcome is not a pass).

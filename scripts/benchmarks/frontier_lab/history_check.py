@@ -204,7 +204,7 @@ def search_one(client: httpx.Client, cite: str) -> tuple[dict, int]:
     else:
         # Only a citation printed as a citation proves the section existed. A number in an
         # opinion that names the code elsewhere is `possible`: make_items refuses it all the
-        # same (a lost candidate is cheap), but the hand check reads it as a lead, not a fact.
+        # same (a lost candidate is cheap), but the source check reads it as a lead, not a fact.
         verdict = (
             "no_history_found"
             if evidence is None

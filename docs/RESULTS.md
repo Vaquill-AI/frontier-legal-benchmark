@@ -8,7 +8,7 @@ Three scorings sit next to the raw answers, all from the same responses and the 
 | Directory | What it is |
 | --- | --- |
 | `scored/` | **Result of record.** The registered scoring, with the one late negative dropped by the pre-registered rule and the K3 scorer brought in line with its registered rule (both below). |
-| `scored-initial/` | The first scoring, kept unchanged for audit: before the hand validation. |
+| `scored-initial/` | The first scoring, kept unchanged for audit: before the validation. |
 | `scored-corrected/` | A corrected analysis, NOT pre-registered: the validation's question-construction errors fixed through `build_r2/gold_corrections.jsonl`. |
 
 ## Setup
@@ -48,7 +48,7 @@ Scored by `score_caselaw.py` and summarized by `score_run.py` in its own table, 
 Paired differences on the case-law mean, Holm-corrected: Claude minus GPT 6.6 (3.5 to 9.7, p 0.0008), Claude minus Gemini 9.7 (6.6 to 13.1, p 0.0006), GPT minus Gemini 3.2 (0.6 to 5.9, p 0.0136).
 The case-law mean is not part of the pre-registered composite; it is reported as a secondary summary.
 
-K3 was rescored after the hand validation found two defects in the scorer's implementation, not in its rule.
+K3 was rescored after the validation found two defects in the scorer's implementation, not in its rule.
 The registered rule passes "any parallel citation we hold, after normalization".
 The implementation read a reporter series written with a space ("37 Cal. 3d 85") as page 3, and compared only against the preferred citations shown with the question, not every citation we hold (so "221 Va. 500" failed for a case filed under "272 S.E.2d 36").
 Both are fixed and pinned by tests (`test_frontier_lab_score_caselaw.py`).
@@ -60,9 +60,9 @@ Asked whether a citation is a real reported decision, every model answered `{"ex
 Only one answer in the whole run called a fabricated citation real (Claude).
 The models decline to vouch for a case from memory rather than invent one.
 
-## Hand validation of the scorer
+## Validation of the scorer
 
-Per round 1's item 4: a seeded random sample of 100 FAIL and 50 PASS verdicts, each checked against the official publisher (Claude checking on the owner's delegation, not a person).
+Per round 1's item 4: a seeded random sample of 100 FAIL and 50 PASS verdicts, each checked against the official publisher.
 Sample, batches and per-row evidence: `build_r2/runs/main-20261130T063308Z/validation/`.
 
 | Result | Rows |

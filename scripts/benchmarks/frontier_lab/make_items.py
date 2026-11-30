@@ -115,7 +115,7 @@ def top_level_blocks(plain: str) -> list[tuple[str, str]]:
     A line opening "(i)" or "(v)" is often a roman item nested inside "(c)", not the ninth or
     twenty-second subsection. A letter counts only when it continues the run from the last
     accepted one; anything else stays inside the block it sits in. Round 2 drew three pinpoint
-    golds from nested roman items before this (hand validation, 2026-11-30).
+    golds from nested roman items before this (validation, 2026-11-30).
     """
     first_letter, first_number = _TOP_LETTER.search(plain), _TOP_NUMBER.search(plain)
     if first_number and (first_letter is None or first_number.start() < first_letter.start()):
@@ -249,7 +249,7 @@ def load_sections(candidates: str = "candidates.jsonl") -> list[dict]:
         sec = (rec.get("section") or {}).get("section") or {}
         body = rec.get("body") or {}
         # "plain" here is the law alone, never the served `plain` body: that one carries the
-        # source credit, notes, headings and annotations (hand validation, 2026-11-19).
+        # source credit, notes, headings and annotations (validation, 2026-11-19).
         plain, text_source = law_text(c["act_id"], sec, body)
         if plain is None:
             dropped_law_text[text_source] += 1
@@ -437,7 +437,7 @@ def build() -> tuple[list[dict], dict]:
     for e in status_repealed:
         sec = e["sec"]
         # Our corpus can lag the publisher: a section it serves as repealed may be back in force
-        # (08 NCAC 17 .0101, amended eff. April 1, 2024, hand check of 2026-11-30).
+        # (08 NCAC 17 .0101, amended eff. April 1, 2024, source check of 2026-11-30).
         if verdicts.get(prompt_citation(sec)) == "wrong":
             counts["C_status_repealed_hand_check_wrong"] += 1
             continue
@@ -793,7 +793,7 @@ def fabricated_items(
 
     A candidate becomes an item only after `verify_fabricated` shows our resolver does not
     resolve it. Our corpus can still miss a real section, so every fabricated item is also
-    listed for a hand check against the official publisher before the benchmark is frozen;
+    listed for a source check against the official publisher before the benchmark is frozen;
     a citation the checker marks `wrong` in `hand_check_verdicts.csv` is skipped and the next
     verified candidate takes its place. The gap after the section is tried first, then the
     gap before it.

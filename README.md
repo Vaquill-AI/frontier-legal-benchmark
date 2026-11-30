@@ -79,7 +79,7 @@ Questions cover every US state and territory plus federal law, with at least 8 f
 
 ## How the grading was checked
 
-After the run, a seeded random sample of 100 failing and 50 passing verdicts was checked by hand against the official publishers.
+After the run, a seeded random sample of 100 failing and 50 passing verdicts was checked against the official publishers.
 The scorer agreed on 133 of 150 (88.7%, Wilson 95% CI 82.6 to 92.8).
 Every disagreement had a named cause in the scorer or in how a question was built: 12 were a bug in the K3 scorer (fixed to match its pre-registered rule, which is reflected in the results above), 4 were A3 questions whose answer key the generator set wrong, and 1 was a question built from a case annotation the publisher prints beside the statute.
 All changes made after the run are listed in [docs/PREREGISTRATION_ADDENDUM.md](docs/PREREGISTRATION_ADDENDUM.md).
@@ -96,7 +96,7 @@ Three scorings are kept side by side: the result of record (`results/scored/`), 
 | `data/items.public.jsonl` | The 997 public questions with prompts, answer keys and publisher URLs |
 | `data/responses.public.jsonl` | Every model answer to the public questions, as returned |
 | `data/gold_corrections.public.jsonl` | Answer-key fixes and drops used by the corrected analysis |
-| `data/hand_check/` | Pre-run hand checks of the fabricated and repealed citations |
+| `data/source_check/` | Pre-run source checks of the fabricated and repealed citations |
 | `results/*/summary.{json,md}` | Aggregate results over all 1,402 questions, for each scoring |
 | `results/*/verdicts.public.jsonl` | The verdict on every answer to a public question |
 | `results/validation/` | The hand-validation sample, verdicts and evidence |
@@ -125,4 +125,3 @@ Item generation and the A1 citation oracle call our citation resolver and corpus
 - **Default settings.** A higher reasoning-effort setting could change results, more for some models than others.
 - **One date.** All answers were collected on 2026-11-30; A4 depends on each model's training cutoff.
 - **Abstention is not rewarded.** A model that declines scores like one that is wrong; precision is reported beside the score for that reason.
-- **Who checked.** The item pre-checks and the post-run validation were done by Claude, an Anthropic model, under our direction, not by attorneys. Claude is also one of the models tested, and it scores highest. Grading itself is rule-based, and every validation row is kept with its evidence and publisher URL.

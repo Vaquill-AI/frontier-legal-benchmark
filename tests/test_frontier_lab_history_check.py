@@ -102,7 +102,7 @@ def test_history_key_matches_the_candidate_key():
 @pytest.mark.parametrize(
     ("cite", "text"),
     [
-        # The three false matches of the 2026-11-30 run, all on round-1 items (read by hand).
+        # The three false matches of the 2026-11-30 run, all on round-1 items (read against the publisher).
         ("11 U.S.C. § 336", "4) Claims 336, 339, 349 under 35 U.S.C. § 103(a) as obvious"),
         (
             "42 U.S.C. § 12105",

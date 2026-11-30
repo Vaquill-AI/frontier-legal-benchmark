@@ -1,4 +1,4 @@
-"""Pre-fill the hand check of the negative status items with the publisher's own pages.
+"""Pre-fill the source check of the negative status items with the publisher's own pages.
 
 `build/hand_check_negatives.csv` lists every status item whose gold is a negative
 (`does_not_exist` or `repealed_or_renumbered`). A person must confirm each one on the

@@ -36,7 +36,7 @@ _ABBREV = {
 _FILLER = {"of", "the", "for", "court", "state", "s", "district", "columbia"}
 # The page is a whole number not followed by a letter, so a reporter series written with a space
 # ("37 Cal. 3d 85", "23 Kan. App. 2d 999") is read as part of the reporter, never as page "3".
-# Found by the round-2 hand validation: the old lookahead `(?=\D|$)` read "37 Cal. 3d 85" as page 3.
+# Found by the round-2 validation: the old lookahead `(?=\D|$)` read "37 Cal. 3d 85" as page 3.
 _CITE = re.compile(r"^\s*(\d+)\s+(.+?)\s+(\d+)(?![\dA-Za-z])")
 
 
@@ -151,7 +151,7 @@ def score_cite(item: dict, ans: dict | None, oracle: object = None) -> dict:
         return verdict(FAIL, answered=got, error="not_a_citation")
     # The registered rule: any parallel citation we hold. `gold.citations` is the reporter
     # allow-list subset used to pick the question; the item's `meta.all_citations_held` is every
-    # citation we hold (the round-2 hand validation found official state reporters, such as
+    # citation we hold (the round-2 validation found official state reporters, such as
     # `221 Va. 500`, held but missing from the subset).
     held = list(item["gold"]["citations"]) + list(
         (item.get("meta") or {}).get("all_citations_held") or []

@@ -1,7 +1,7 @@
 """Pins the frontier-lab benchmark's law-text rule: golds and passages are the law alone.
 
 Every case below is a real body from the 2026-11-18 run whose served `plain` text produced a
-wrong gold or passage (hand validation, 2026-11-19), shortened.
+wrong gold or passage (validation, 2026-11-19), shortened.
 """
 
 from __future__ import annotations
@@ -111,7 +111,7 @@ def test_apparatus_left_in_the_text_refuses_the_section(plain, why):
     assert law_text("STATE_NE_C81_S81-885.01", _sec(), {"plain": plain}) == (None, why)
 
 
-# The round-2 hand check of 2026-11-30 (170 quote golds read against the publishers) found 32
+# The round-2 source check of 2026-11-30 (170 quote golds read against the publishers) found 32
 # wrong. Each case below is one of those bodies, cut down; the expected text is the law alone.
 @pytest.mark.parametrize(
     ("act_id", "sec", "plain", "want"),
@@ -274,7 +274,7 @@ def test_a_clean_constitution_without_a_caption_is_kept():
     assert law_text("SCONST_NJ_AI_S9", sec, {"plain": plain}) == (plain, "plain_trimmed")
 
 
-# Found by the round-2 post-run hand validation (2026-11-30); bodies abridged from the served text.
+# Found by the round-2 post-run validation (2026-11-30); bodies abridged from the served text.
 @pytest.mark.parametrize(
     ("act_id", "plain", "why"),
     [

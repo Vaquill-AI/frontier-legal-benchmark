@@ -63,8 +63,8 @@ VERDICTS = BUILD / "hand_check_verdicts.csv"
 # Verdicts reached later sit in their own files, so the registered hash of VERDICTS still holds;
 # the same pre-registered rule applies to all of them.
 LATE_VERDICTS = (
-    BUILD / "hand_check_verdicts_late_negatives.csv",  # drawn after the hand check, before the run
-    BUILD / "hand_check_verdicts_post_run.csv",  # found by the post-run hand validation
+    BUILD / "hand_check_verdicts_late_negatives.csv",  # drawn after the source check, before the run
+    BUILD / "hand_check_verdicts_post_run.csv",  # found by the post-run validation
 )
 CACHE = BUILD / "score_cache"
 DEFAULT_BASE = "https://api.vaquill.ai"
@@ -107,7 +107,7 @@ HAND_VERDICTS = ("right", "wrong", "unverifiable", "")
 
 
 def dropped_negatives(items: dict[str, dict], path: Path = VERDICTS) -> dict[str, str]:
-    """Status negatives the hand check judged `wrong`, as {item id: citation}.
+    """Status negatives the source check judged `wrong`, as {item id: citation}.
 
     Pre-registered rule (2026-11-18): a negative judged wrong after the run is dropped at
     scoring, never re-asked, because replacing it would put an item in the set that no model
@@ -540,7 +540,7 @@ def markdown(summary: dict) -> str:
     ]
     if summary.get("dropped_negatives"):
         lines += [
-            "Dropped after the run, by the pre-registered rule (a negative the hand check judged "
+            "Dropped after the run, by the pre-registered rule (a negative the source check judged "
             "wrong is dropped at scoring, never re-asked): "
             + "; ".join(f"{d['id']} ({d['citation']})" for d in summary["dropped_negatives"])
             + ".",
@@ -549,7 +549,7 @@ def markdown(summary: dict) -> str:
     corr = summary.get("gold_corrections")
     if corr:
         lines += [
-            "CORRECTED analysis, not the pre-registered one: after the run, the hand validation "
+            "CORRECTED analysis, not the pre-registered one: after the run, the validation "
             f"dropped {len(corr['dropped'])} items and replaced {len(corr['replaced'])} golds "
             "(each listed with its reason in summary.json).",
             "",
@@ -694,7 +694,7 @@ def main() -> None:
         if k[1] not in dropped and k[1] not in corr_dropped
     }
     for iid, cite in sorted(dropped.items()):
-        print(f"dropped {iid} ({cite}): negative judged wrong by the hand check")
+        print(f"dropped {iid} ({cite}): negative judged wrong by the source check")
     if args.corrections:
         print(f"corrections: {len(corr_dropped)} dropped, {len(replaced)} golds replaced")
     cites = a1_citations(rows, items)

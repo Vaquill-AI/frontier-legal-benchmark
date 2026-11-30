@@ -574,69 +574,69 @@
     "dropped": [
       {
         "id": "A1_locate-0167",
-        "reason": "Found 2026-11-30 by the law-text rule written after the hand validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (Return on search warrant, not defective. 163 C. 107), not statutory text."
+        "reason": "Found 2026-11-30 by the law-text rule written after the validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (Return on search warrant, not defective. 163 C. 107), not statutory text."
       },
       {
         "id": "A1_locate-0378",
-        "reason": "Found 2026-11-30 by the law-text rule written after the hand validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (146 CA 169), not statutory text."
+        "reason": "Found 2026-11-30 by the law-text rule written after the validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (146 CA 169), not statutory text."
       },
       {
         "id": "A1_locate-0648",
-        "reason": "Hand validation 2026-11-30: the passage is a case annotation (121 CA 165) printed under Conn. Gen. Stat. chapter 399a, not statutory text."
+        "reason": "Validation 2026-11-30: the passage is a case annotation (121 CA 165) printed under Conn. Gen. Stat. chapter 399a, not statutory text."
       },
       {
         "id": "A3_pinpoint-0063",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A3_pinpoint-0127",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A3_pinpoint-0225",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A3_pinpoint-0457",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A3_pinpoint-0489",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A3_pinpoint-0615",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A3_pinpoint-0767",
-        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+        "reason": "Found 2026-11-30 (retry of the validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
       },
       {
         "id": "A5_verify-0927",
-        "reason": "Hand validation 2026-11-30: the passage is the publisher's 'References in Text' editorial note, not statutory text (legis.state.pa.us)."
+        "reason": "Validation 2026-11-30: the passage is the publisher's 'References in Text' editorial note, not statutory text (legis.state.pa.us)."
       },
       {
         "id": "A5_verify-0934",
-        "reason": "Found 2026-11-30 by the law-text rule written after the hand validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (item 2 quotes a 1 CA 647 annotation under Conn. Gen. Stat. 53a-62), not statutory text."
+        "reason": "Found 2026-11-30 by the law-text rule written after the validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (item 2 quotes a 1 CA 647 annotation under Conn. Gen. Stat. 53a-62), not statutory text."
       },
       {
         "id": "A5_verify-0939",
-        "reason": "Hand validation 2026-11-30: the passage is a 'Notes to 1994 Amendment' comment, not rule text (sccourts.org)."
+        "reason": "Validation 2026-11-30: the passage is a 'Notes to 1994 Amendment' comment, not rule text (sccourts.org)."
       }
     ],
     "replaced": [
       {
         "id": "A3_pinpoint-0298",
-        "reason": "Hand validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is 20 C.F.R. 404.1520c(c)(3)(v); eCFR."
+        "reason": "Validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is 20 C.F.R. 404.1520c(c)(3)(v); eCFR."
       },
       {
         "id": "A3_pinpoint-0313",
-        "reason": "Hand validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is Wyo. Stat. 31-7-106(d)(ii); wyoleg.gov title 31 PDF."
+        "reason": "Validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is Wyo. Stat. 31-7-106(d)(ii); wyoleg.gov title 31 PDF."
       },
       {
         "id": "A3_pinpoint-0723",
-        "reason": "Hand validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is K.A.R. 44-15-102(d)(3)(A)(ii); Cornell LII copy of the Kansas regulation."
+        "reason": "Validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is K.A.R. 44-15-102(d)(3)(A)(ii); Cornell LII copy of the Kansas regulation."
       }
     ]
   },

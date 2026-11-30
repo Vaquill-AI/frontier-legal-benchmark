@@ -60,7 +60,7 @@
   "private_items": 405
  },
  "open_at_registration": [
-  "10 negatives drawn after the hand check (7 fabricated replacements from the final rebuild, 3 from an earlier one) are being checked; a negative later judged wrong is dropped at scoring, never re-asked.",
+  "10 negatives drawn after the source check (7 fabricated replacements from the final rebuild, 3 from an earlier one) are being checked; a negative later judged wrong is dropped at scoring, never re-asked.",
   "42 negatives the checker could not verify against the publisher keep a blank verdict; the same drop rule applies if one is later judged wrong."
  ],
  "sha256": {

@@ -1,0 +1,2 @@
+citation,verdict,checked_url,note
+Ohio Admin. Code 3301-11-06,wrong,https://www.law.cornell.edu/regulations/ohio/Ohio-Admin-Code-3301-11-06,"Late negative found by the post-run validation, checked 2026-11-30. Cornell LII lists 3301-11-06 as [Rescinded], so the number existed and 'does_not_exist' is wrong. codes.ohio.gov did not answer (connection failure), so this rests on the Cornell copy."

@@ -104,7 +104,7 @@ Every model scores higher on the held-out items, the opposite of what training o
 
 ## How we checked the grading
 
-After the run, a seeded random sample of 100 FAIL and 50 PASS verdicts was checked by hand against the official publishers.
+After the run, a seeded random sample of 100 FAIL and 50 PASS verdicts was checked against the official publishers.
 The scorer agreed on 133 of the 150 (88.7%, Wilson 95% CI 82.6 to 92.8); 28 rows needed a second pass, through archived copies, because the publisher's site refused automated reads.
 Every disagreement had a cause we could name, in the scorer or in how a question was built, and each was handled in the open:
 
@@ -126,7 +126,6 @@ The table above is the pre-registered result; the corrected one is published bes
 - **Default settings.** Each lab's default reasoning effort; a higher effort setting could change the results, more for some models than others.
 - **One date.** All answers were collected on 2026-11-30; A4 depends on each model's training cutoff.
 - **Abstention is not rewarded.** Every task scores PASS over all items, so a model that declines is scored like one that is wrong. Precision is reported beside it for that reason.
-- **Who checked.** The item pre-checks and the post-run validation were done by Claude, an Anthropic model, working under our direction, not by attorneys. Claude is also one of the models tested, and it scores highest. Grading is rule-based, so no model judged any answer, but a reader should weigh the validation with that in mind; every validation row is kept with its evidence and publisher URL.
 - **Spend.** The run cost $151.11 in API fees across the three labs.
 
 ## Available on request

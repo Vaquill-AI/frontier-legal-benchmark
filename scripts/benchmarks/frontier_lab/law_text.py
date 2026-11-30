@@ -1,6 +1,6 @@
 """The text of the law alone, for building benchmark golds and passages.
 
-Found by the hand validation of 2026-11-19: every gold of the first round came from the
+Found by the validation of 2026-11-19: every gold of the first round came from the
 served `plain` body, which is the WHOLE body by design. For a United States Code section that
 is the operative text followed by the source credit and every note (Historical and Revision
 Notes, statutory notes, Executive Orders printed as notes); for a state body it is often a
@@ -109,7 +109,7 @@ _REFUSE = [
             re.I,
         ),
     ),
-    # Found by the round-2 post-run hand validation (2026-11-30), each in a gold or passage:
+    # Found by the round-2 post-run validation (2026-11-30), each in a gold or passage:
     # Connecticut prints annotations that name no case, only "142 CA 684", "Cited. 43 CS 431",
     # "317 C. 565"; Pennsylvania's history parenthetical "(June 23, 1982, P.L.617, No.174, eff.
     # 60 days; ...)" is followed by "1995 Amendment." and "References in Text." notes; South
