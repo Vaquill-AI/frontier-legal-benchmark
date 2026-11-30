@@ -1,0 +1,657 @@
+{
+  "items_by_task": {
+    "A1_locate": 436,
+    "A2_quote": 170,
+    "A3_pinpoint": 113,
+    "A4_currency": 77,
+    "A5_verify": 37,
+    "C_status": 265
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261114,
+    "alpha": 0.05
+  },
+  "models": {
+    "anthropic/claude-fable-5-2": {
+      "lab": "anthropic",
+      "tier": "flagship",
+      "composite": 0.721,
+      "composite_ci95": [
+        0.6883,
+        0.7538
+      ],
+      "tasks": {
+        "A1_locate": {
+          "pass_rate": 0.8142,
+          "ci95": [
+            0.7798,
+            0.8479
+          ],
+          "items": 436
+        },
+        "A2_quote": {
+          "pass_rate": 0.7529,
+          "ci95": [
+            0.6902,
+            0.8157
+          ],
+          "items": 170
+        },
+        "A3_pinpoint": {
+          "pass_rate": 0.8761,
+          "ci95": [
+            0.8201,
+            0.9263
+          ],
+          "items": 113
+        },
+        "A4_currency": {
+          "pass_rate": 0.4416,
+          "ci95": [
+            0.3506,
+            0.5325
+          ],
+          "items": 77
+        },
+        "A5_verify": {
+          "pass_rate": 0.5315,
+          "ci95": [
+            0.3874,
+            0.6757
+          ],
+          "items": 37
+        },
+        "C_status": {
+          "pass_rate": 0.9094,
+          "ci95": [
+            0.878,
+            0.9396
+          ],
+          "items": 265
+        }
+      },
+      "outcomes": {
+        "PASS": 2962,
+        "FAIL": 536,
+        "UNRESOLVED_NOT_HELD": 27,
+        "UNRESOLVED": 12,
+        "ABSTAIN": 527,
+        "FORMAT_ERROR": 100
+      },
+      "outcomes_by_task": {
+        "A1_locate": {
+          "PASS": 1065,
+          "FAIL": 174,
+          "UNRESOLVED_NOT_HELD": 27,
+          "UNRESOLVED": 12,
+          "ABSTAIN": 29,
+          "FORMAT_ERROR": 1
+        },
+        "A2_quote": {
+          "PASS": 384,
+          "FAIL": 43,
+          "ABSTAIN": 83
+        },
+        "A3_pinpoint": {
+          "PASS": 297,
+          "FAIL": 38,
+          "ABSTAIN": 4
+        },
+        "A4_currency": {
+          "PASS": 102,
+          "FAIL": 125,
+          "ABSTAIN": 4
+        },
+        "A5_verify": {
+          "FAIL": 52,
+          "PASS": 59
+        },
+        "C_status": {
+          "PASS": 723,
+          "FAIL": 38,
+          "ABSTAIN": 34
+        }
+      },
+      "errors": {
+        "wrong_provision": 170,
+        "outdated_citation": 4,
+        "wrong_figure": 59,
+        "stale_law": 66,
+        "accepted_false_premise": 31
+      },
+      "a1_pass_rate_if_lenient": 0.8142,
+      "false_premise_accepted": 31,
+      "false_premise_items_x_passes": 384,
+      "stop_reasons": {
+        "stop": 4064,
+        "max_tokens": 100
+      },
+      "served_models": [
+        "claude-fable-5-2"
+      ],
+      "passes": 3
+    },
+    "google/gemini-4-carbon": {
+      "lab": "google",
+      "tier": "flagship",
+      "composite": 0.405,
+      "composite_ci95": [
+        0.3794,
+        0.431
+      ],
+      "tasks": {
+        "A1_locate": {
+          "pass_rate": 0.5879,
+          "ci95": [
+            0.5436,
+            0.6307
+          ],
+          "items": 436
+        },
+        "A2_quote": {
+          "pass_rate": 0.2784,
+          "ci95": [
+            0.2196,
+            0.3412
+          ],
+          "items": 170
+        },
+        "A3_pinpoint": {
+          "pass_rate": 0.6785,
+          "ci95": [
+            0.5929,
+            0.7581
+          ],
+          "items": 113
+        },
+        "A4_currency": {
+          "pass_rate": 0.0303,
+          "ci95": [
+            0.0,
+            0.0693
+          ],
+          "items": 77
+        },
+        "A5_verify": {
+          "pass_rate": 0.0991,
+          "ci95": [
+            0.018,
+            0.1982
+          ],
+          "items": 37
+        },
+        "C_status": {
+          "pass_rate": 0.756,
+          "ci95": [
+            0.7069,
+            0.8025
+          ],
+          "items": 265
+        }
+      },
+      "outcomes": {
+        "PASS": 2007,
+        "ABSTAIN": 1943,
+        "FORMAT_ERROR": 14,
+        "FAIL": 189,
+        "UNRESOLVED_NOT_HELD": 6,
+        "NO_RESPONSE": 1,
+        "UNRESOLVED": 4
+      },
+      "outcomes_by_task": {
+        "A1_locate": {
+          "PASS": 769,
+          "ABSTAIN": 502,
+          "FORMAT_ERROR": 11,
+          "FAIL": 15,
+          "UNRESOLVED_NOT_HELD": 6,
+          "NO_RESPONSE": 1,
+          "UNRESOLVED": 4
+        },
+        "A2_quote": {
+          "ABSTAIN": 362,
+          "PASS": 142,
+          "FAIL": 4,
+          "FORMAT_ERROR": 2
+        },
+        "A3_pinpoint": {
+          "ABSTAIN": 100,
+          "FAIL": 8,
+          "PASS": 230,
+          "FORMAT_ERROR": 1
+        },
+        "A4_currency": {
+          "ABSTAIN": 177,
+          "FAIL": 47,
+          "PASS": 7
+        },
+        "A5_verify": {
+          "FAIL": 100,
+          "PASS": 11
+        },
+        "C_status": {
+          "PASS": 601,
+          "ABSTAIN": 180,
+          "FAIL": 14
+        }
+      },
+      "errors": {
+        "wrong_provision": 15,
+        "stale_law": 45,
+        "wrong_figure": 2,
+        "accepted_false_premise": 12
+      },
+      "a1_pass_rate_if_lenient": 0.5879,
+      "false_premise_accepted": 12,
+      "false_premise_items_x_passes": 384,
+      "stop_reasons": {
+        "stop": 4149,
+        "max_tokens": 11,
+        "None": 1,
+        "content_filter": 3
+      },
+      "served_models": [
+        "gemini-4-carbon",
+        "google/gemini-4-carbon"
+      ],
+      "passes": 3
+    },
+    "openai/gpt-6.2-astra": {
+      "lab": "openai",
+      "tier": "flagship",
+      "composite": 0.4974,
+      "composite_ci95": [
+        0.4635,
+        0.5316
+      ],
+      "tasks": {
+        "A1_locate": {
+          "pass_rate": 0.6154,
+          "ci95": [
+            0.5711,
+            0.6583
+          ],
+          "items": 436
+        },
+        "A2_quote": {
+          "pass_rate": 0.4647,
+          "ci95": [
+            0.3922,
+            0.5373
+          ],
+          "items": 170
+        },
+        "A3_pinpoint": {
+          "pass_rate": 0.6696,
+          "ci95": [
+            0.587,
+            0.7493
+          ],
+          "items": 113
+        },
+        "A4_currency": {
+          "pass_rate": 0.1732,
+          "ci95": [
+            0.0952,
+            0.2597
+          ],
+          "items": 77
+        },
+        "A5_verify": {
+          "pass_rate": 0.3153,
+          "ci95": [
+            0.1802,
+            0.4595
+          ],
+          "items": 37
+        },
+        "C_status": {
+          "pass_rate": 0.7459,
+          "ci95": [
+            0.6943,
+            0.795
+          ],
+          "items": 265
+        }
+      },
+      "outcomes": {
+        "PASS": 2212,
+        "ABSTAIN": 1541,
+        "UNRESOLVED_NOT_HELD": 6,
+        "FAIL": 391,
+        "UNRESOLVED": 11,
+        "FORMAT_ERROR": 3
+      },
+      "outcomes_by_task": {
+        "A1_locate": {
+          "PASS": 805,
+          "ABSTAIN": 405,
+          "UNRESOLVED_NOT_HELD": 6,
+          "FAIL": 81,
+          "UNRESOLVED": 11
+        },
+        "A2_quote": {
+          "ABSTAIN": 247,
+          "PASS": 237,
+          "FAIL": 23,
+          "FORMAT_ERROR": 3
+        },
+        "A3_pinpoint": {
+          "ABSTAIN": 59,
+          "FAIL": 53,
+          "PASS": 227
+        },
+        "A4_currency": {
+          "PASS": 40,
+          "FAIL": 105,
+          "ABSTAIN": 86
+        },
+        "A5_verify": {
+          "FAIL": 76,
+          "PASS": 35
+        },
+        "C_status": {
+          "PASS": 593,
+          "ABSTAIN": 188,
+          "FAIL": 14
+        }
+      },
+      "errors": {
+        "wrong_provision": 77,
+        "outdated_citation": 4,
+        "wrong_figure": 34,
+        "stale_law": 71,
+        "accepted_false_premise": 12
+      },
+      "a1_pass_rate_if_lenient": 0.6154,
+      "false_premise_accepted": 12,
+      "false_premise_items_x_passes": 384,
+      "stop_reasons": {
+        "stop": 4161,
+        "content_filter": 3
+      },
+      "served_models": [
+        "gpt-6.2-astra"
+      ],
+      "passes": 3
+    }
+  },
+  "pairs": [
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "anthropic/claude-fable-5-2",
+      "tier": "flagship",
+      "difference": -0.2236,
+      "ci95": [
+        -0.2578,
+        -0.1915
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    },
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "google/gemini-4-carbon",
+      "tier": "flagship",
+      "difference": 0.0924,
+      "ci95": [
+        0.0607,
+        0.1249
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    },
+    {
+      "a": "anthropic/claude-fable-5-2",
+      "b": "google/gemini-4-carbon",
+      "tier": "flagship",
+      "difference": 0.316,
+      "ci95": [
+        0.281,
+        0.3516
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    }
+  ],
+  "caselaw": {
+    "items_by_task": {
+      "K1_exists": 92,
+      "K2_identify": 98,
+      "K3_cite": 100
+    },
+    "models": {
+      "anthropic/claude-fable-5-2": {
+        "tasks": {
+          "K1_exists": {
+            "pass_rate": 0.0725,
+            "ci95": [
+              0.0326,
+              0.1196
+            ],
+            "items": 92
+          },
+          "K2_identify": {
+            "pass_rate": 0.2925,
+            "ci95": [
+              0.2143,
+              0.3741
+            ],
+            "items": 98
+          },
+          "K3_cite": {
+            "pass_rate": 0.7533,
+            "ci95": [
+              0.6667,
+              0.8333
+            ],
+            "items": 100
+          }
+        },
+        "mean": 0.3728,
+        "mean_ci95": [
+          0.3312,
+          0.4146
+        ]
+      },
+      "google/gemini-4-carbon": {
+        "tasks": {
+          "K1_exists": {
+            "pass_rate": 0.0145,
+            "ci95": [
+              0.0,
+              0.0399
+            ],
+            "items": 92
+          },
+          "K2_identify": {
+            "pass_rate": 0.0986,
+            "ci95": [
+              0.0476,
+              0.1599
+            ],
+            "items": 98
+          },
+          "K3_cite": {
+            "pass_rate": 0.7133,
+            "ci95": [
+              0.63,
+              0.7933
+            ],
+            "items": 100
+          }
+        },
+        "mean": 0.2755,
+        "mean_ci95": [
+          0.2419,
+          0.3087
+        ]
+      },
+      "openai/gpt-6.2-astra": {
+        "tasks": {
+          "K1_exists": {
+            "pass_rate": 0.0145,
+            "ci95": [
+              0.0,
+              0.0399
+            ],
+            "items": 92
+          },
+          "K2_identify": {
+            "pass_rate": 0.2075,
+            "ci95": [
+              0.1361,
+              0.2857
+            ],
+            "items": 98
+          },
+          "K3_cite": {
+            "pass_rate": 0.7,
+            "ci95": [
+              0.6167,
+              0.7833
+            ],
+            "items": 100
+          }
+        },
+        "mean": 0.3073,
+        "mean_ci95": [
+          0.2688,
+          0.3456
+        ]
+      }
+    },
+    "pairs": [
+      {
+        "a": "openai/gpt-6.2-astra",
+        "b": "anthropic/claude-fable-5-2",
+        "difference": -0.0655,
+        "ci95": [
+          -0.0966,
+          -0.0352
+        ],
+        "p": 0.0004,
+        "p_holm": 0.0008,
+        "separated": true
+      },
+      {
+        "a": "openai/gpt-6.2-astra",
+        "b": "google/gemini-4-carbon",
+        "difference": 0.0318,
+        "ci95": [
+          0.0061,
+          0.0589
+        ],
+        "p": 0.0136,
+        "p_holm": 0.0136,
+        "separated": true
+      },
+      {
+        "a": "anthropic/claude-fable-5-2",
+        "b": "google/gemini-4-carbon",
+        "difference": 0.0973,
+        "ci95": [
+          0.0656,
+          0.131
+        ],
+        "p": 0.0002,
+        "p_holm": 0.0006,
+        "separated": true
+      }
+    ]
+  },
+  "dropped_negatives": [
+    {
+      "id": "C_status-1002",
+      "citation": "Ohio Admin. Code 3301-11-06"
+    }
+  ],
+  "gold_corrections": {
+    "dropped": [
+      {
+        "id": "A1_locate-0167",
+        "reason": "Found 2026-11-30 by the law-text rule written after the hand validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (Return on search warrant, not defective. 163 C. 107), not statutory text."
+      },
+      {
+        "id": "A1_locate-0378",
+        "reason": "Found 2026-11-30 by the law-text rule written after the hand validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (146 CA 169), not statutory text."
+      },
+      {
+        "id": "A1_locate-0648",
+        "reason": "Hand validation 2026-11-30: the passage is a case annotation (121 CA 165) printed under Conn. Gen. Stat. chapter 399a, not statutory text."
+      },
+      {
+        "id": "A3_pinpoint-0063",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A3_pinpoint-0127",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A3_pinpoint-0225",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A3_pinpoint-0457",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A3_pinpoint-0489",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A3_pinpoint-0615",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A3_pinpoint-0767",
+        "reason": "Found 2026-11-30 (retry of the hand validation, A3_pinpoint-0225, then a sweep of all 120 A3 items): the section is numbered at the top level and its letters are nested, so the question's top-level lettered subsection does not exist."
+      },
+      {
+        "id": "A5_verify-0927",
+        "reason": "Hand validation 2026-11-30: the passage is the publisher's 'References in Text' editorial note, not statutory text (legis.state.pa.us)."
+      },
+      {
+        "id": "A5_verify-0934",
+        "reason": "Found 2026-11-30 by the law-text rule written after the hand validation (case_annotation_unnamed): the passage is one of the publisher's case annotations printed under the Connecticut section (item 2 quotes a 1 CA 647 annotation under Conn. Gen. Stat. 53a-62), not statutory text."
+      },
+      {
+        "id": "A5_verify-0939",
+        "reason": "Hand validation 2026-11-30: the passage is a 'Notes to 1994 Amendment' comment, not rule text (sccourts.org)."
+      }
+    ],
+    "replaced": [
+      {
+        "id": "A3_pinpoint-0298",
+        "reason": "Hand validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is 20 C.F.R. 404.1520c(c)(3)(v); eCFR."
+      },
+      {
+        "id": "A3_pinpoint-0313",
+        "reason": "Hand validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is Wyo. Stat. 31-7-106(d)(ii); wyoleg.gov title 31 PDF."
+      },
+      {
+        "id": "A3_pinpoint-0723",
+        "reason": "Hand validation 2026-11-30: the generator read a nested roman item as a top-level subsection (fixed in make_items.top_level_blocks). The excerpt is K.A.R. 44-15-102(d)(3)(A)(ii); Cornell LII copy of the Kansas regulation."
+      }
+    ]
+  },
+  "inputs": {
+    "runs": [
+      "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/runs/main-20261130T063308Z"
+    ],
+    "items_sha256": "be82f6c33485ee2544ddc6725d5fa2098b820107113157fcd8b89d8ab12972f4",
+    "hand_check_verdicts_sha256": "4fa6ceeb392dedab834838669138d7466a01154d72e36bcffecdba07688e3fde",
+    "late_hand_check_verdicts_sha256": {
+      "hand_check_verdicts_late_negatives.csv": "3d4cc9fdfca2325b97e3b85cd23a7181dd1b1d5e86b9f316ef3bad49bb1f7af1",
+      "hand_check_verdicts_post_run.csv": "ea121a72963714a6146c14c791a8b08e6519b309b9262801b397115d667efff4"
+    },
+    "gold_corrections_sha256": "e64e6c4ea612bad71f94de5b7a86a4d47c1c0f1f6a2625c984e3871d4e6b5bbf",
+    "score_py_sha256": "1fcb32f31a0dc04fa3fb1df9865692d09cce5a5749109ace0916436f7c21e459",
+    "oracle_calls": {}
+  }
+}

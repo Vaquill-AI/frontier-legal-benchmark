@@ -1,0 +1,33 @@
+{
+  "stage": "main",
+  "date": "2026-11-30",
+  "epochs": 3,
+  "items": 1402,
+  "max_tokens": 16000,
+  "batch": true,
+  "models": [
+    "openai/gpt-6.2-astra",
+    "anthropic/claude-fable-5-2",
+    "google/gemini-4-carbon"
+  ],
+  "caps_usd": {
+    "openai": 50.0,
+    "anthropic": 200.0,
+    "google": 50.0
+  },
+  "mock": false,
+  "started_at": 1796020388.8195589,
+  "production_key_labs": [
+    "anthropic",
+    "google",
+    "openai"
+  ],
+  "model_extra_body": {
+    "anthropic/claude-fable-5-2": {
+      "thinking": {
+        "type": "adaptive",
+        "display": "summarized"
+      }
+    }
+  }
+}

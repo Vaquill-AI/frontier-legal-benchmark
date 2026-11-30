@@ -1,0 +1,89 @@
+{
+ "what": "Pre-registration of round 2 of the frontier-lab legal benchmark, written before any round-2 request reached a lab.",
+ "written_at_utc": "2026-11-30T06:13:24+00:00",
+ "git_head": "2dd2aa2636dfa1262eeefb5a1677e80e5037b19c",
+ "uncommitted_benchmark_files": [
+  " M docs/benchmarks/frontier-lab-legal-benchmark/PLAN.md",
+  " M scripts/benchmarks/frontier_lab/fetch_gold.py",
+  " M scripts/benchmarks/frontier_lab/make_items.py",
+  " M scripts/benchmarks/frontier_lab/precheck_negatives.py",
+  " M scripts/benchmarks/frontier_lab/runner/run.py",
+  " M scripts/benchmarks/frontier_lab/runner/task.py",
+  " M scripts/benchmarks/frontier_lab/sample_frame.py",
+  " M scripts/benchmarks/frontier_lab/score.py",
+  " M scripts/benchmarks/frontier_lab/score_run.py",
+  "?? app/tests/unit/test_frontier_lab_law_text.py",
+  "?? app/tests/unit/test_frontier_lab_score_caselaw.py",
+  "?? docs/benchmarks/frontier-lab-legal-benchmark/PLAN.preregistered.md",
+  "?? docs/benchmarks/frontier-lab-legal-benchmark/PLAN.round2.preregistered.md",
+  "?? scripts/benchmarks/frontier_lab/caselaw_fake_check.py",
+  "?? scripts/benchmarks/frontier_lab/caselaw_items.py",
+  "?? scripts/benchmarks/frontier_lab/history_check.py",
+  "?? scripts/benchmarks/frontier_lab/law_text.py",
+  "?? scripts/benchmarks/frontier_lab/paths.py",
+  "?? scripts/benchmarks/frontier_lab/run_items.py",
+  "?? scripts/benchmarks/frontier_lab/score_caselaw.py"
+ ],
+ "committed": false,
+ "commit_note": "Hashes recorded locally; the git commit of these files awaits the owner's request.",
+ "round1_items_sha256": "38a8ff6e246325d5a590bf9499bd7a26b8b9b447d151a1ca0997e3842242b684",
+ "design": {
+  "stage": "main",
+  "build": "build_r2",
+  "items": 1402,
+  "seed": 20261130,
+  "epochs": 3,
+  "max_tokens": 16000,
+  "batch": true,
+  "models": [
+   "openai/gpt-6.2-astra",
+   "anthropic/claude-fable-5-2",
+   "google/gemini-4-carbon"
+  ],
+  "budget_usd": {
+   "openai": 100,
+   "anthropic": 140,
+   "google": 60,
+   "total": 300
+  },
+  "by_task": {
+   "A1_locate": 439,
+   "A2_quote": 170,
+   "A3_pinpoint": 120,
+   "A4_currency": 77,
+   "A5_verify": 40,
+   "C_status": 266,
+   "K1_exists": 92,
+   "K2_identify": 98,
+   "K3_cite": 100
+  },
+  "private_items": 405
+ },
+ "open_at_registration": [
+  "10 negatives drawn after the hand check (7 fabricated replacements from the final rebuild, 3 from an earlier one) are being checked; a negative later judged wrong is dropped at scoring, never re-asked.",
+  "42 negatives the checker could not verify against the publisher keep a blank verdict; the same drop rule applies if one is later judged wrong."
+ ],
+ "sha256": {
+  "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/run_items.jsonl": "be82f6c33485ee2544ddc6725d5fa2098b820107113157fcd8b89d8ab12972f4",
+  "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/items.jsonl": "b8a97555987e212b28eaba0c757bf28d2feba84b53092326dc5a82559c59292c",
+  "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/caselaw_items.jsonl": "7d974b168775c07786cede6c9c63c42fee2b05703f230ad8095c9b891a098ebc",
+  "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/items_summary.json": "f83e47744b16bbff4aa2b177744e8a13edca7720f86f9fee3748d0f450520e8f",
+  "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/hand_check_verdicts.csv": "4fa6ceeb392dedab834838669138d7466a01154d72e36bcffecdba07688e3fde",
+  "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/hand_check_negatives.csv": "e3a8758d1caf005ab343d00f68d4fd48f8bf1cef07686fc5a805ac32dfc613dd",
+  "scripts/benchmarks/frontier_lab/runner/run.py": "713d61835c1cae79241e338c0ddb1de5ea1996d265fc7a84470767e5aceba3fc",
+  "scripts/benchmarks/frontier_lab/runner/task.py": "778ddf73b912ad1c1e44ef9373e292ff2825e297a485baa0b83dd17e138228c0",
+  "scripts/benchmarks/frontier_lab/runner/requirements.txt": "9a1c9bfee8272f9fbfeb127a7f0c677d540c7838a7880fbb21acb62d4d4c4117",
+  "scripts/benchmarks/frontier_lab/score.py": "1fcb32f31a0dc04fa3fb1df9865692d09cce5a5749109ace0916436f7c21e459",
+  "scripts/benchmarks/frontier_lab/score_caselaw.py": "88d16f4ee251401849d878a7994cac87cf159dbec36fb929184c0d2bc94e5d19",
+  "scripts/benchmarks/frontier_lab/score_run.py": "a01830c503fc5e4178b3e0f3e21546061d4b580bf251a55bec4e89a52ce05482",
+  "scripts/benchmarks/frontier_lab/make_items.py": "075cfe0c1475082884a8a6bc30806443d22d349c5867768c12cf6f2ed4a0108b",
+  "scripts/benchmarks/frontier_lab/law_text.py": "79b453a0b9fd3dbd2ae56419b0e0de370338861eb1572dcf0ccfe481cdc3ac73",
+  "scripts/benchmarks/frontier_lab/run_items.py": "2631c0e9e62bb36a22dcae4ca75d769cab76a44cdd9765674b5c33609b029660",
+  "scripts/benchmarks/frontier_lab/caselaw_items.py": "65e9627e830454b9e1e9417ca4a5d55897d6905f44fe6ffc3e7700536a81ee1f",
+  "scripts/benchmarks/frontier_lab/paths.py": "6344a0ded2878d83d7fded21e86f5065772e8d25901e93bb23d95c94e895d0f5",
+  "docs/benchmarks/frontier-lab-legal-benchmark/PLAN.round2.preregistered.md": "915bd41b92fb8e8f788c09c11d4b5586f8c87b81683419d7ee17ed49b7fd49d4",
+  "docs/benchmarks/frontier-lab-legal-benchmark/PLAN.preregistered.md": "93104a45859320f61c8d3e976f3bc6198bed7c590145aa5c2fbf0c6c6322a039",
+  "app/tests/unit/test_frontier_lab_law_text.py": "2276f8de07a349e078d80d4cc32ab332670ef5336622ff795f44257d0ec3e052",
+  "app/tests/unit/test_frontier_lab_score_caselaw.py": "e5dd6decbe6de534e216b4005ef8c5fb76374752a1744430f52145476565bd3d"
+ }
+}

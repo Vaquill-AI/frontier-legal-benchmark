@@ -1,0 +1,203 @@
+{
+  "models": {
+    "anthropic/claude-fable-5-2": {
+      "name": "Claude Fable 5.2",
+      "composite": 0.7062,
+      "composite_ci": [
+        0.6741,
+        0.7381
+      ],
+      "caselaw": 0.3728,
+      "caselaw_ci": [
+        0.3312,
+        0.4146
+      ],
+      "corrected_composite": 0.721,
+      "tasks": {
+        "A1_locate": 0.8109,
+        "A2_quote": 0.7529,
+        "A3_pinpoint": 0.8222,
+        "A4_currency": 0.4416,
+        "A5_verify": 0.5,
+        "C_status": 0.9094,
+        "K1_exists": 0.0725,
+        "K2_identify": 0.2925,
+        "K3_cite": 0.7533
+      },
+      "mix": {
+        "PASS": 0.78997899789979,
+        "FAIL": 0.1494149414941494,
+        "ABSTAIN": 0.0462046204620462,
+        "OTHER": 0.0144014401440144,
+        "precision": 0.8409453848610667
+      },
+      "a4": {
+        "PASS": 0.44155844155844154,
+        "STALE": 0.2857142857142857,
+        "OTHER_WRONG": 0.2554112554112554,
+        "ABSTAIN": 0.017316017316017316
+      },
+      "public": 0.69,
+      "held_out": 0.7461
+    },
+    "openai/gpt-6.2-astra": {
+      "name": "GPT 6.2 Astra",
+      "composite": 0.488,
+      "composite_ci": [
+        0.454,
+        0.5222
+      ],
+      "caselaw": 0.3073,
+      "caselaw_ci": [
+        0.2688,
+        0.3456
+      ],
+      "corrected_composite": 0.4974,
+      "tasks": {
+        "A1_locate": 0.6135,
+        "A2_quote": 0.4647,
+        "A3_pinpoint": 0.6222,
+        "A4_currency": 0.1732,
+        "A5_verify": 0.3083,
+        "C_status": 0.7459,
+        "K1_exists": 0.0145,
+        "K2_identify": 0.2075,
+        "K3_cite": 0.7
+      },
+      "mix": {
+        "PASS": 0.5817581758175817,
+        "FAIL": 0.11371137113711371,
+        "ABSTAIN": 0.29852985298529855,
+        "OTHER": 0.006000600060006,
+        "precision": 0.8364969801553063
+      },
+      "a4": {
+        "PASS": 0.17316017316017315,
+        "STALE": 0.30735930735930733,
+        "OTHER_WRONG": 0.1471861471861472,
+        "ABSTAIN": 0.3722943722943723
+      },
+      "public": 0.4757,
+      "held_out": 0.518
+    },
+    "google/gemini-4-carbon": {
+      "name": "Gemini 4 Carbon",
+      "composite": 0.3955,
+      "composite_ci": [
+        0.371,
+        0.4209
+      ],
+      "caselaw": 0.2755,
+      "caselaw_ci": [
+        0.2419,
+        0.3087
+      ],
+      "corrected_composite": 0.405,
+      "tasks": {
+        "A1_locate": 0.5862,
+        "A2_quote": 0.2784,
+        "A3_pinpoint": 0.6306,
+        "A4_currency": 0.0303,
+        "A5_verify": 0.0917,
+        "C_status": 0.756,
+        "K1_exists": 0.0145,
+        "K2_identify": 0.0986,
+        "K3_cite": 0.7133
+      },
+      "mix": {
+        "PASS": 0.528052805280528,
+        "FAIL": 0.060006000600060005,
+        "ABSTAIN": 0.40444044404440443,
+        "OTHER": 0.007500750075007501,
+        "precision": 0.8979591836734694
+      },
+      "a4": {
+        "PASS": 0.030303030303030304,
+        "STALE": 0.19480519480519481,
+        "OTHER_WRONG": 0.008658008658008658,
+        "ABSTAIN": 0.7662337662337663
+      },
+      "public": 0.384,
+      "held_out": 0.4243
+    }
+  },
+  "pairs": [
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "anthropic/claude-fable-5-2",
+      "tier": "flagship",
+      "difference": -0.2182,
+      "ci95": [
+        -0.2512,
+        -0.1848
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    },
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "google/gemini-4-carbon",
+      "tier": "flagship",
+      "difference": 0.0925,
+      "ci95": [
+        0.0615,
+        0.124
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    },
+    {
+      "a": "anthropic/claude-fable-5-2",
+      "b": "google/gemini-4-carbon",
+      "tier": "flagship",
+      "difference": 0.3107,
+      "ci95": [
+        0.2766,
+        0.3439
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    }
+  ],
+  "caselaw_pairs": [
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "anthropic/claude-fable-5-2",
+      "difference": -0.0655,
+      "ci95": [
+        -0.0966,
+        -0.0352
+      ],
+      "p": 0.0004,
+      "p_holm": 0.0008,
+      "separated": true
+    },
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "google/gemini-4-carbon",
+      "difference": 0.0318,
+      "ci95": [
+        0.0061,
+        0.0589
+      ],
+      "p": 0.0136,
+      "p_holm": 0.0136,
+      "separated": true
+    },
+    {
+      "a": "anthropic/claude-fable-5-2",
+      "b": "google/gemini-4-carbon",
+      "difference": 0.0973,
+      "ci95": [
+        0.0656,
+        0.131
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    }
+  ]
+}

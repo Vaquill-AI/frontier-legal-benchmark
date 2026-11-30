@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" role="img" aria-label="Statute composite and case-law mean, percent, with 95% confidence intervals" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Statute composite and case-law mean, percent, with 95% confidence intervals</title>
+<rect width="820" height="250" rx="8" fill="#191919"/>
+<text x="24.0" y="32.0" font-size="16" fill="#efefef" text-anchor="start" font-weight="600">Closed-book US primary law: score by model</text>
+<text x="24.0" y="52.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="400">Percent of items answered right, 3 passes each, 95% bootstrap CI shown as a whisker</text>
+<text x="150.0" y="80.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="600">Statute composite (6 tasks, 1,112 items)</text>
+<line x1="150.0" y1="86.0" x2="150.0" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="150.0" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0</text>
+<line x1="222.5" y1="86.0" x2="222.5" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="222.5" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">25</text>
+<line x1="295.0" y1="86.0" x2="295.0" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="295.0" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">50</text>
+<line x1="367.5" y1="86.0" x2="367.5" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="367.5" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">75</text>
+<line x1="440.0" y1="86.0" x2="440.0" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="440.0" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">100</text>
+<text x="138.0" y="115.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">Claude Fable 5.2</text>
+<path d="M150.0,100.0 h200.8 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-200.8 z" fill="#338ced"/>
+<line x1="345.5" y1="111.0" x2="364.0" y2="111.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="345.5" y1="106.0" x2="345.5" y2="116.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="364.0" y1="106.0" x2="364.0" y2="116.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="370.0" y="115.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">70.6</text>
+<text x="138.0" y="155.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">GPT 6.2 Astra</text>
+<path d="M150.0,140.0 h137.5 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-137.5 z" fill="#e76624"/>
+<line x1="281.7" y1="151.0" x2="301.4" y2="151.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="281.7" y1="146.0" x2="281.7" y2="156.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="301.4" y1="146.0" x2="301.4" y2="156.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="307.4" y="155.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">48.8</text>
+<text x="138.0" y="195.0" font-size="13" fill="#efefef" text-anchor="end" font-weight="400">Gemini 4 Carbon</text>
+<path d="M150.0,180.0 h110.7 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-110.7 z" fill="#00a888"/>
+<line x1="257.6" y1="191.0" x2="272.1" y2="191.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="257.6" y1="186.0" x2="257.6" y2="196.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="272.1" y1="186.0" x2="272.1" y2="196.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="278.1" y="195.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">39.6</text>
+<text x="500.0" y="80.0" font-size="12" fill="#9c9c9c" text-anchor="start" font-weight="600">Case-law mean (3 tasks, 290 items)</text>
+<line x1="500.0" y1="86.0" x2="500.0" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="500.0" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">0</text>
+<line x1="572.5" y1="86.0" x2="572.5" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="572.5" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">25</text>
+<line x1="645.0" y1="86.0" x2="645.0" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="645.0" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">50</text>
+<line x1="717.5" y1="86.0" x2="717.5" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="717.5" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">75</text>
+<line x1="790.0" y1="86.0" x2="790.0" y2="212.0" stroke="#303030" stroke-width="1"/>
+<text x="790.0" y="228.0" font-size="11" fill="#9c9c9c" text-anchor="middle" font-weight="400">100</text>
+<path d="M500.0,100.0 h104.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-104.1 z" fill="#338ced"/>
+<line x1="596.0" y1="111.0" x2="620.2" y2="111.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="596.0" y1="106.0" x2="596.0" y2="116.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="620.2" y1="106.0" x2="620.2" y2="116.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="626.2" y="115.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">37.3</text>
+<path d="M500.0,140.0 h85.1 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-85.1 z" fill="#e76624"/>
+<line x1="578.0" y1="151.0" x2="600.2" y2="151.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="578.0" y1="146.0" x2="578.0" y2="156.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="600.2" y1="146.0" x2="600.2" y2="156.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="606.2" y="155.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">30.7</text>
+<path d="M500.0,180.0 h75.9 a4,4 0 0 1 4,4 v14.0 a4,4 0 0 1 -4,4 h-75.9 z" fill="#00a888"/>
+<line x1="570.2" y1="191.0" x2="589.5" y2="191.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="570.2" y1="186.0" x2="570.2" y2="196.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="589.5" y1="186.0" x2="589.5" y2="196.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="595.5" y="195.0" font-size="12" fill="#efefef" text-anchor="start" font-weight="600">27.6</text>
+</svg>

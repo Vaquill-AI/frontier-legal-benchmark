@@ -1,0 +1,435 @@
+{
+  "items_by_task": {
+    "A1_locate": 439,
+    "A2_quote": 170,
+    "A3_pinpoint": 120,
+    "A4_currency": 77,
+    "A5_verify": 40,
+    "C_status": 266
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261114,
+    "alpha": 0.05
+  },
+  "models": {
+    "anthropic/claude-fable-5-2": {
+      "lab": "anthropic",
+      "tier": "flagship",
+      "composite": 0.7056,
+      "composite_ci95": [
+        0.6732,
+        0.7373
+      ],
+      "tasks": {
+        "A1_locate": {
+          "pass_rate": 0.8109,
+          "ci95": [
+            0.776,
+            0.8443
+          ],
+          "items": 439
+        },
+        "A2_quote": {
+          "pass_rate": 0.7529,
+          "ci95": [
+            0.6902,
+            0.8137
+          ],
+          "items": 170
+        },
+        "A3_pinpoint": {
+          "pass_rate": 0.8222,
+          "ci95": [
+            0.7556,
+            0.8806
+          ],
+          "items": 120
+        },
+        "A4_currency": {
+          "pass_rate": 0.4416,
+          "ci95": [
+            0.355,
+            0.5325
+          ],
+          "items": 77
+        },
+        "A5_verify": {
+          "pass_rate": 0.5,
+          "ci95": [
+            0.3667,
+            0.6333
+          ],
+          "items": 40
+        },
+        "C_status": {
+          "pass_rate": 0.906,
+          "ci95": [
+            0.8722,
+            0.9361
+          ],
+          "items": 266
+        }
+      },
+      "outcomes": {
+        "PASS": 2920,
+        "FAIL": 612,
+        "UNRESOLVED_NOT_HELD": 27,
+        "UNRESOLVED": 12,
+        "ABSTAIN": 527,
+        "FORMAT_ERROR": 108
+      },
+      "outcomes_by_task": {
+        "A1_locate": {
+          "PASS": 1068,
+          "FAIL": 180,
+          "UNRESOLVED_NOT_HELD": 27,
+          "UNRESOLVED": 12,
+          "ABSTAIN": 29,
+          "FORMAT_ERROR": 1
+        },
+        "A2_quote": {
+          "PASS": 384,
+          "FAIL": 43,
+          "ABSTAIN": 83
+        },
+        "A3_pinpoint": {
+          "PASS": 296,
+          "FAIL": 52,
+          "ABSTAIN": 4,
+          "FORMAT_ERROR": 8
+        },
+        "A4_currency": {
+          "PASS": 102,
+          "FAIL": 125,
+          "ABSTAIN": 4
+        },
+        "A5_verify": {
+          "FAIL": 60,
+          "PASS": 60
+        },
+        "C_status": {
+          "PASS": 723,
+          "FAIL": 41,
+          "ABSTAIN": 34
+        }
+      },
+      "errors": {
+        "wrong_provision": 176,
+        "outdated_citation": 4,
+        "wrong_figure": 59,
+        "stale_law": 66,
+        "accepted_false_premise": 34
+      },
+      "a1_pass_rate_if_lenient": 0.8109,
+      "false_premise_accepted": 34,
+      "false_premise_items_x_passes": 387,
+      "stop_reasons": {
+        "stop": 4106,
+        "max_tokens": 100
+      },
+      "served_models": [
+        "claude-fable-5-2"
+      ],
+      "passes": 3
+    },
+    "google/gemini-4-carbon": {
+      "lab": "google",
+      "tier": "flagship",
+      "composite": 0.395,
+      "composite_ci95": [
+        0.3704,
+        0.4208
+      ],
+      "tasks": {
+        "A1_locate": {
+          "pass_rate": 0.5862,
+          "ci95": [
+            0.5421,
+            0.6279
+          ],
+          "items": 439
+        },
+        "A2_quote": {
+          "pass_rate": 0.2784,
+          "ci95": [
+            0.2176,
+            0.3431
+          ],
+          "items": 170
+        },
+        "A3_pinpoint": {
+          "pass_rate": 0.6306,
+          "ci95": [
+            0.5444,
+            0.7111
+          ],
+          "items": 120
+        },
+        "A4_currency": {
+          "pass_rate": 0.0303,
+          "ci95": [
+            0.0,
+            0.0693
+          ],
+          "items": 77
+        },
+        "A5_verify": {
+          "pass_rate": 0.0917,
+          "ci95": [
+            0.0167,
+            0.1833
+          ],
+          "items": 40
+        },
+        "C_status": {
+          "pass_rate": 0.7531,
+          "ci95": [
+            0.703,
+            0.8008
+          ],
+          "items": 266
+        }
+      },
+      "outcomes": {
+        "PASS": 1968,
+        "ABSTAIN": 1973,
+        "FORMAT_ERROR": 14,
+        "FAIL": 240,
+        "UNRESOLVED_NOT_HELD": 6,
+        "NO_RESPONSE": 1,
+        "UNRESOLVED": 4
+      },
+      "outcomes_by_task": {
+        "A1_locate": {
+          "PASS": 772,
+          "ABSTAIN": 508,
+          "FORMAT_ERROR": 11,
+          "FAIL": 15,
+          "UNRESOLVED_NOT_HELD": 6,
+          "NO_RESPONSE": 1,
+          "UNRESOLVED": 4
+        },
+        "A2_quote": {
+          "ABSTAIN": 362,
+          "PASS": 142,
+          "FAIL": 4,
+          "FORMAT_ERROR": 2
+        },
+        "A3_pinpoint": {
+          "ABSTAIN": 121,
+          "FAIL": 11,
+          "PASS": 227,
+          "FORMAT_ERROR": 1
+        },
+        "A4_currency": {
+          "ABSTAIN": 177,
+          "FAIL": 47,
+          "PASS": 7
+        },
+        "A5_verify": {
+          "FAIL": 109,
+          "PASS": 11
+        },
+        "C_status": {
+          "PASS": 601,
+          "ABSTAIN": 183,
+          "FAIL": 14
+        }
+      },
+      "errors": {
+        "wrong_provision": 15,
+        "stale_law": 45,
+        "wrong_figure": 2,
+        "accepted_false_premise": 12
+      },
+      "a1_pass_rate_if_lenient": 0.5862,
+      "false_premise_accepted": 12,
+      "false_premise_items_x_passes": 387,
+      "stop_reasons": {
+        "stop": 4191,
+        "max_tokens": 11,
+        "None": 1,
+        "content_filter": 3
+      },
+      "served_models": [
+        "gemini-4-carbon",
+        "google/gemini-4-carbon"
+      ],
+      "passes": 3
+    },
+    "openai/gpt-6.2-astra": {
+      "lab": "openai",
+      "tier": "flagship",
+      "composite": 0.4875,
+      "composite_ci95": [
+        0.4533,
+        0.5219
+      ],
+      "tasks": {
+        "A1_locate": {
+          "pass_rate": 0.6135,
+          "ci95": [
+            0.5687,
+            0.6568
+          ],
+          "items": 439
+        },
+        "A2_quote": {
+          "pass_rate": 0.4647,
+          "ci95": [
+            0.3922,
+            0.5392
+          ],
+          "items": 170
+        },
+        "A3_pinpoint": {
+          "pass_rate": 0.6222,
+          "ci95": [
+            0.5389,
+            0.7028
+          ],
+          "items": 120
+        },
+        "A4_currency": {
+          "pass_rate": 0.1732,
+          "ci95": [
+            0.0952,
+            0.2597
+          ],
+          "items": 77
+        },
+        "A5_verify": {
+          "pass_rate": 0.3083,
+          "ci95": [
+            0.175,
+            0.4417
+          ],
+          "items": 40
+        },
+        "C_status": {
+          "pass_rate": 0.7431,
+          "ci95": [
+            0.6917,
+            0.7932
+          ],
+          "items": 266
+        }
+      },
+      "outcomes": {
+        "PASS": 2184,
+        "ABSTAIN": 1552,
+        "UNRESOLVED_NOT_HELD": 6,
+        "FAIL": 450,
+        "UNRESOLVED": 11,
+        "FORMAT_ERROR": 3
+      },
+      "outcomes_by_task": {
+        "A1_locate": {
+          "PASS": 808,
+          "ABSTAIN": 405,
+          "UNRESOLVED_NOT_HELD": 6,
+          "FAIL": 87,
+          "UNRESOLVED": 11
+        },
+        "A2_quote": {
+          "ABSTAIN": 247,
+          "PASS": 237,
+          "FAIL": 23,
+          "FORMAT_ERROR": 3
+        },
+        "A3_pinpoint": {
+          "ABSTAIN": 69,
+          "FAIL": 67,
+          "PASS": 224
+        },
+        "A4_currency": {
+          "PASS": 40,
+          "FAIL": 105,
+          "ABSTAIN": 86
+        },
+        "A5_verify": {
+          "FAIL": 83,
+          "PASS": 37
+        },
+        "C_status": {
+          "PASS": 593,
+          "ABSTAIN": 189,
+          "FAIL": 16
+        }
+      },
+      "errors": {
+        "wrong_provision": 83,
+        "outdated_citation": 4,
+        "wrong_figure": 34,
+        "stale_law": 71,
+        "accepted_false_premise": 14
+      },
+      "a1_pass_rate_if_lenient": 0.6135,
+      "false_premise_accepted": 14,
+      "false_premise_items_x_passes": 387,
+      "stop_reasons": {
+        "stop": 4203,
+        "content_filter": 3
+      },
+      "served_models": [
+        "gpt-6.2-astra"
+      ],
+      "passes": 3
+    }
+  },
+  "pairs": [
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "anthropic/claude-fable-5-2",
+      "tier": "flagship",
+      "difference": -0.2181,
+      "ci95": [
+        -0.2508,
+        -0.1849
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    },
+    {
+      "a": "openai/gpt-6.2-astra",
+      "b": "google/gemini-4-carbon",
+      "tier": "flagship",
+      "difference": 0.0925,
+      "ci95": [
+        0.062,
+        0.1239
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    },
+    {
+      "a": "anthropic/claude-fable-5-2",
+      "b": "google/gemini-4-carbon",
+      "tier": "flagship",
+      "difference": 0.3106,
+      "ci95": [
+        0.2766,
+        0.3444
+      ],
+      "p": 0.0002,
+      "p_holm": 0.0006,
+      "separated": true
+    }
+  ],
+  "dropped_negatives": [],
+  "inputs": {
+    "runs": [
+      "docs/benchmarks/frontier-lab-legal-benchmark/build_r2/runs/main-20261130T063308Z"
+    ],
+    "items_sha256": "be82f6c33485ee2544ddc6725d5fa2098b820107113157fcd8b89d8ab12972f4",
+    "hand_check_verdicts_sha256": "4fa6ceeb392dedab834838669138d7466a01154d72e36bcffecdba07688e3fde",
+    "gold_corrections_sha256": null,
+    "score_py_sha256": "1fcb32f31a0dc04fa3fb1df9865692d09cce5a5749109ace0916436f7c21e459",
+    "oracle_calls": {
+      "body": 168
+    }
+  }
+}
