@@ -211,45 +211,35 @@ def search(theme: str):
 
 
 def share():
-    """1200x630 image for link previews: the two views side by side, light theme."""
+    """1200x630 image for link previews, light theme: both tests from memory, and the second test with search."""
     t = THEMES["light"]
-    svg = Svg(1200, 630, t, "How well do AI models know US law? From memory and with web search")
+    hard = json.loads((OUT / "hard-to-look-up/results/headline.json").read_text())["models"]
+    svg = Svg(1200, 630, t, "How well do AI models know US law? Two tests, from memory and with web search")
     svg.parts[-1] = f'<rect width="1200" height="630" fill="{t["bg"]}"/>'
     svg.text(60, 92, "How well do AI models know US law?", 46, weight=700)
-    svg.text(60, 136, "1,402 questions, graded by fixed rules against the official text of the law", 22, t["ink2"])
-    names = [H["models"][m]["name"] for m in MODELS]
-    # left: from memory, statute score
-    lx0, lx1, top = 250, 560, 230
-    svg.text(60, 200, "From memory: statute score", 24, weight=600)
+    svg.text(60, 136, "Two tests, 2,152 questions, graded by fixed rules against official sources", 22, t["ink2"])
+    first, second = t["series"][0], t["series"][1]
+    lx0, lx1, rx0, rx1, top = 250, 600, 760, 1080, 218
+    svg.text(60, 196, "From memory", 24, weight=600)
+    svg.text(rx0, 196, "With web search (second test)", 24, weight=600)
     for i, m in enumerate(MODELS):
-        v = H["models"][m]["composite"]
-        y = top + i * 74
-        svg.text(lx0 - 16, y + 30, names[i], 22, anchor="end")
-        svg.bar(lx0, y + 8, v * (lx1 - lx0), 34, t["series"][i], 6)
-        svg.text(lx0 + v * (lx1 - lx0) + 12, y + 33, pct(v), 24, weight=700)
-    # right: with search, percent right on the sample
-    rx0, rx1 = 700, 1120
-    svg.text(rx0 - 20, 200, f"With web search ({S['questions']}-question sample)", 24, weight=600)
-    sc = lambda p: rx0 + p / 100 * (rx1 - rx0)  # noqa: E731
-    for v_ in (0, 50, 100):
-        svg.line(sc(v_), top, sc(v_), top + 3 * 74 - 10, t["grid"])
-        svg.text(sc(v_), top + 3 * 74 + 14, str(v_), 16, t["ink2"], "middle")
-    for i, m in enumerate(MODELS):
-        v = S["models"][names[i]]
-        off, on = v["closed_book_same_questions"]["percent"], v["with_search"]["percent"]
-        y = top + i * 74 + 25
-        c = t["series"][i]
-        svg.line(sc(off), y, sc(on), y, c, 4)
-        svg.circle(sc(off), y, 10, t["bg"], c, 4)
-        svg.circle(sc(on), y, 10, c)
-        svg.text(sc(off), y - 18, f"{off:.0f}", 18, t["ink2"], "middle")
-        svg.text(sc(on), y - 18, f"{on:.0f}", 18, weight=700, anchor="middle")
-    svg.circle(rx0 + 8, 500, 7, t["bg"], t["ink2"], 3)
-    svg.text(rx0 + 24, 506, "without search", 18, t["ink2"])
-    svg.circle(rx0 + 190, 500, 7, t["ink2"])
-    svg.text(rx0 + 206, 506, "with search", 18, t["ink2"])
+        y = top + i * 92
+        svg.text(lx0 - 16, y + 38, H["models"][m]["name"], 22, anchor="end")
+        rows = ((H["models"][m]["composite"] * 100, first), (hard[m]["closed_book"]["score"], second))
+        for j, (v, c) in enumerate(rows):
+            yy = y + 8 + j * 32
+            svg.bar(lx0, yy, v / 100 * (lx1 - lx0), 26, c, 6)
+            svg.text(lx0 + v / 100 * (lx1 - lx0) + 10, yy + 21, f"{v:.1f}", 20, weight=700)
+        v = hard[m]["search"]["score"]
+        svg.bar(rx0, y + 24, v / 100 * (rx1 - rx0), 26, second, 6)
+        svg.text(rx0 + v / 100 * (rx1 - rx0) + 10, y + 45, f"{v:.1f}", 20, weight=700)
+    ly = top + 3 * 92 + 12
+    svg.rect(60, ly - 14, 16, 16, first)
+    svg.text(84, ly, "First test: the law as it reads today (statute score)", 18, t["ink2"])
+    svg.rect(600, ly - 14, 16, 16, second)
+    svg.text(624, ly, "Second test: questions that are hard to look up", 18, t["ink2"])
     svg.line(60, 548, 1140, 548, t["grid"])
-    svg.text(60, 590, "Claude Fable 5.2, GPT 6.2 Astra, Gemini 4 Carbon. November 30, 2026", 20, t["ink2"])
+    svg.text(60, 590, "Scores out of 100. All answers from November 30, 2026", 20, t["ink2"])
     svg.text(1140, 590, "Vaquill frontier legal benchmark", 20, t["ink"], "end", 600)
     svg.save("share.svg")
 
