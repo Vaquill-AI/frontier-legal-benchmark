@@ -1,6 +1,6 @@
 # How well do AI models know US law?
 
-**In one line:** from memory, the top models differ widely and do worst on laws that changed recently; with web search, simple lookups of the law are nearly solved.
+**In one line:** from memory, the top models differ widely and do worst on laws that changed recently; with web search, simple lookups of the law are nearly solved, and so are the [questions we chose to be hard to look up](hard-to-look-up/README.md).
 
 We tested the top AI model from OpenAI, Anthropic and Google on **1,402 questions about United States law**, first from memory, then on a smaller sample with web search turned on.
 Every answer was graded by fixed rules against the official text of the law, and no AI model graded any answer.
@@ -181,17 +181,20 @@ Every change after the test is listed in [docs/CHANGES.md](docs/CHANGES.md).
 - **One day.** All answers come from November 30, 2026. Results on recent changes depend on when each model was trained.
 - **"I don't know" counts as not right.** A careful model scores like one that guesses wrong. That is why we also show how often each model is right when it answers, and the right-minus-wrong count.
 
-## What's next: questions that are hard to look up
+## Second test: questions that are hard to look up
 
 Every question in this test has one answer on one public page, which is what makes it gradable by fixed rules, and also what makes it easy with search.
-Our next test keeps the fixed-rule grading but asks questions that one page cannot answer:
+So we ran a second test, locked and graded the same way, with 750 questions that today's page of the law cannot answer: what a law said years ago, which act or rule changed a section, facts printed only in state registers and agency PDFs, and which later case overruled a decision.
 
-- **The law on a past date.** What did this section say on March 1, 2019?
-- **Where a change came from.** Which act of the legislature changed this section, and when?
-- **Hard-to-reach text.** Rules printed only in scanned agency PDFs or state registers.
-- **How cases treat each other.** Has this decision been overruled or questioned by a later one?
+| Model | From memory | With web search |
+| --- | --- | --- |
+| Claude Fable 5.2 | **67.4** (65.8 to 69.0) | **99.3** (98.2 to 100) |
+| GPT 6.2 Astra | 50.2 (48.5 to 51.9) | **98.4** (96.8 to 99.8) |
+| Gemini 4 Carbon | 40.9 (39.4 to 42.4) | **97.8** (95.9 to 99.4) |
 
-It will be locked in advance and published the same way as this one.
+From memory, the models line up as in this test, and state register facts and agency decisions are where all three fail.
+With search, they found the right official document and read the answer off it almost every time.
+Full results: [hard-to-look-up/README.md](hard-to-look-up/README.md).
 
 ## Words we use, and why
 
@@ -230,6 +233,7 @@ It will be locked in advance and published the same way as this one.
 | `scripts/benchmarks/frontier_lab/` | The code that built the questions, ran the test, graded it and drew the charts |
 | `tests/` | Tests for the grading code |
 | `charts/` | The charts above, in light and dark versions, and `share.png` for link previews |
+| `hard-to-look-up/` | The second test: its report, public questions, answers, grades and plan |
 
 Score summaries cover all 1,402 questions.
 Files that list single questions or answers cover only the 997 public questions, so the secret ones stay secret.

@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-30",
+  "questions": 750,
+  "secret": 225,
+  "search_questions": 300,
+  "search_secret": 94,
+  "kinds": [
+    "P_past",
+    "H3_publaw",
+    "H4_frdoc",
+    "H5_stateact",
+    "H6_register",
+    "H7_overruled",
+    "H9_agency"
+  ],
+  "models": {
+    "anthropic/claude-fable-5-2": {
+      "name": "Claude Fable 5.2",
+      "closed_book": {
+        "score": 67.4,
+        "range": [
+          65.8,
+          69.0
+        ],
+        "by_kind": {
+          "H3_publaw": 88.9,
+          "H4_frdoc": 79.0,
+          "H5_stateact": 74.2,
+          "H6_register": 16.9,
+          "H7_overruled": 94.2,
+          "H9_agency": 33.3,
+          "P_past": 85.3
+        },
+        "right": 67.9,
+        "wrong": 11.1,
+        "dont_know": 21.0,
+        "right_when_answered": 85.9,
+        "outcomes": {
+          "ABSTAIN": 473,
+          "PASS": 1527,
+          "FAIL": 250
+        },
+        "split_pct_right": {
+          "before_2025": 68.8,
+          "post_training": 15.4,
+          "public": 69.7,
+          "secret": 63.6
+        },
+        "split_n": {
+          "before_2025": 2211,
+          "post_training": 39,
+          "public": 1575,
+          "secret": 675
+        },
+        "same_300_pct_right": 69.0,
+        "same_300_by_kind": {
+          "H3_publaw": 88.3,
+          "H4_frdoc": 76.7,
+          "H5_stateact": 78.5,
+          "H6_register": 19.4,
+          "H7_overruled": 93.8,
+          "H9_agency": 34.4,
+          "P_past": 88.3
+        },
+        "corrected_score": 67.5,
+        "corrected_range": [
+          65.9,
+          69.0
+        ]
+      },
+      "search": {
+        "score": 99.3,
+        "range": [
+          98.2,
+          100.0
+        ],
+        "by_kind": {
+          "H3_publaw": 98.3,
+          "H4_frdoc": 100.0,
+          "H5_stateact": 100.0,
+          "H6_register": 100.0,
+          "H7_overruled": 96.9,
+          "H9_agency": 100.0,
+          "P_past": 100.0
+        },
+        "outcomes": {
+          "PASS": 298,
+          "FAIL": 2
+        },
+        "pct_right": 99.3,
+        "corrected_score": 99.6,
+        "corrected_range": [
+          98.7,
+          100.0
+        ]
+      },
+      "cost_usd_tokens": {
+        "closed_book": 23.81,
+        "search": 140.88
+      }
+    },
+    "openai/gpt-6.2-astra": {
+      "name": "GPT 6.2 Astra",
+      "closed_book": {
+        "score": 50.2,
+        "range": [
+          48.5,
+          51.9
+        ],
+        "by_kind": {
+          "H3_publaw": 78.7,
+          "H4_frdoc": 42.7,
+          "H5_stateact": 34.2,
+          "H6_register": 11.7,
+          "H7_overruled": 96.2,
+          "H9_agency": 17.1,
+          "P_past": 71.0
+        },
+        "right": 50.3,
+        "wrong": 8.0,
+        "dont_know": 41.7,
+        "right_when_answered": 86.3,
+        "outcomes": {
+          "FAIL": 180,
+          "ABSTAIN": 938,
+          "PASS": 1132
+        },
+        "split_pct_right": {
+          "before_2025": 50.9,
+          "post_training": 15.4,
+          "public": 52.1,
+          "secret": 46.1
+        },
+        "split_n": {
+          "before_2025": 2211,
+          "post_training": 39,
+          "public": 1575,
+          "secret": 675
+        },
+        "same_300_pct_right": 53.3,
+        "same_300_by_kind": {
+          "H3_publaw": 78.3,
+          "H4_frdoc": 45.8,
+          "H5_stateact": 38.9,
+          "H6_register": 11.1,
+          "H7_overruled": 96.9,
+          "H9_agency": 25.0,
+          "P_past": 79.2
+        },
+        "corrected_score": 50.4,
+        "corrected_range": [
+          48.6,
+          52.0
+        ]
+      },
+      "search": {
+        "score": 98.4,
+        "range": [
+          96.8,
+          99.8
+        ],
+        "by_kind": {
+          "H3_publaw": 98.3,
+          "H4_frdoc": 100.0,
+          "H5_stateact": 100.0,
+          "H6_register": 100.0,
+          "H7_overruled": 96.9,
+          "H9_agency": 93.8,
+          "P_past": 100.0
+        },
+        "outcomes": {
+          "PASS": 296,
+          "FAIL": 4
+        },
+        "pct_right": 98.7,
+        "corrected_score": 99.6,
+        "corrected_range": [
+          98.7,
+          100.0
+        ]
+      },
+      "cost_usd_tokens": {
+        "closed_book": 8.24,
+        "search": 22.81
+      }
+    },
+    "google/gemini-4-carbon": {
+      "name": "Gemini 4 Carbon",
+      "closed_book": {
+        "score": 40.9,
+        "range": [
+          39.4,
+          42.4
+        ],
+        "by_kind": {
+          "H3_publaw": 65.3,
+          "H4_frdoc": 32.0,
+          "H5_stateact": 16.4,
+          "H6_register": 0.8,
+          "H7_overruled": 96.7,
+          "H9_agency": 11.2,
+          "P_past": 63.7
+        },
+        "right": 40.1,
+        "wrong": 0.5,
+        "dont_know": 59.4,
+        "right_when_answered": 98.8,
+        "outcomes": {
+          "ABSTAIN": 1337,
+          "PASS": 902,
+          "FAIL": 10,
+          "FORMAT_ERROR": 1
+        },
+        "split_pct_right": {
+          "before_2025": 40.8,
+          "post_training": 0.0,
+          "public": 42.6,
+          "secret": 34.2
+        },
+        "split_n": {
+          "before_2025": 2211,
+          "post_training": 39,
+          "public": 1575,
+          "secret": 675
+        },
+        "same_300_pct_right": 41.8,
+        "same_300_by_kind": {
+          "H3_publaw": 68.3,
+          "H4_frdoc": 31.7,
+          "H5_stateact": 19.4,
+          "H6_register": 2.1,
+          "H7_overruled": 94.8,
+          "H9_agency": 14.6,
+          "P_past": 65.8
+        },
+        "corrected_score": 40.9,
+        "corrected_range": [
+          39.4,
+          42.5
+        ]
+      },
+      "search": {
+        "score": 97.8,
+        "range": [
+          95.9,
+          99.4
+        ],
+        "by_kind": {
+          "H3_publaw": 98.3,
+          "H4_frdoc": 100.0,
+          "H5_stateact": 100.0,
+          "H6_register": 95.8,
+          "H7_overruled": 100.0,
+          "H9_agency": 90.6,
+          "P_past": 100.0
+        },
+        "outcomes": {
+          "PASS": 294,
+          "ABSTAIN": 5,
+          "FAIL": 1
+        },
+        "pct_right": 98.0,
+        "corrected_score": 98.1,
+        "corrected_range": [
+          96.3,
+          99.6
+        ]
+      },
+      "cost_usd_tokens": {
+        "closed_book": 21.61,
+        "search": 6.08
+      }
+    }
+  },
+  "search_calls": {
+    "anthropic/claude-fable-5-2": 1762,
+    "openai/gpt-6.2-astra": 381,
+    "google/gemini-4-carbon": null
+  }
+}

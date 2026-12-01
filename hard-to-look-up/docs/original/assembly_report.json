@@ -1,0 +1,174 @@
+{
+  "draw_seed": 20261201,
+  "kinds": {
+    "publaw": {
+      "eligible": {
+        "all": 225
+      },
+      "drawn": {
+        "all": 150
+      }
+    },
+    "past": {
+      "eligible": {
+        "cfr": 75,
+        "usc": 75
+      },
+      "drawn": {
+        "usc": 50,
+        "cfr": 50
+      }
+    },
+    "agency": {
+      "eligible": {
+        "mspb_date": 58,
+        "mspb_disposition": 60,
+        "olc_addressee": 30,
+        "olc_date": 30
+      },
+      "drawn": {
+        "mspb_date": 40,
+        "olc_date": 20,
+        "olc_addressee": 20
+      }
+    },
+    "overruled": {
+      "eligible": {
+        "all": 118
+      },
+      "drawn": {
+        "all": 80
+      }
+    },
+    "register": {
+      "eligible": {
+        "MN": 45,
+        "NY": 45,
+        "VA": 45,
+        "WA": 45
+      },
+      "drawn": {
+        "WA": 30,
+        "VA": 30,
+        "NY": 30,
+        "MN": 30
+      }
+    },
+    "stateact": {
+      "eligible": {
+        "FL": 60,
+        "MN": 60,
+        "WA": 60
+      },
+      "drawn": {
+        "WA": 40,
+        "MN": 40,
+        "FL": 40
+      }
+    },
+    "frdoc": {
+      "eligible": {
+        "all": 150
+      },
+      "drawn": {
+        "all": 100
+      }
+    }
+  },
+  "h7_excluded_intro": [
+    "Burnet v. Coronado Oil & Gas Co., 285 U.S. 393",
+    "Plessy v. Ferguson, 163 U.S. 537"
+  ],
+  "cfr_revised_as_of": {
+    "5": "January 1, 2016",
+    "6": "January 1, 2015",
+    "7": "January 1, 2016",
+    "8": "January 1, 2016",
+    "9": "January 1, 2016",
+    "10": "January 1, 2016",
+    "11": "January 1, 2016",
+    "12": "January 1, 2016",
+    "13": "January 1, 2016",
+    "14": "January 1, 2016",
+    "15": "January 1, 2016",
+    "16": "January 1, 2016",
+    "17": "April 1, 2016",
+    "18": "April 1, 2016",
+    "19": "April 1, 2016",
+    "20": "April 1, 2016",
+    "21": "April 1, 2016",
+    "22": "April 1, 2016",
+    "24": "April 1, 2016",
+    "25": "April 1, 2016",
+    "26": "April 1, 2016",
+    "28": "July 1, 2016",
+    "29": "July 1, 2016",
+    "30": "July 1, 2016",
+    "31": "July 1, 2016",
+    "32": "July 1, 2016",
+    "33": "July 1, 2016",
+    "34": "July 1, 2016",
+    "36": "July 1, 2016",
+    "37": "July 1, 2016",
+    "38": "July 1, 2016",
+    "39": "July 1, 2016",
+    "40": "July 1, 2016",
+    "41": "July 1, 2016",
+    "42": "October 1, 2016",
+    "43": "October 1, 2016",
+    "44": "October 1, 2016",
+    "45": "October 1, 2016",
+    "46": "October 1, 2016",
+    "47": "October 1, 2016",
+    "48": "October 1, 2016",
+    "49": "October 1, 2016",
+    "50": "October 1, 2016"
+  },
+  "counts": {
+    "H3_publaw": {
+      "public": 105,
+      "post_training": 4,
+      "secret": 45
+    },
+    "H4_frdoc": {
+      "public": 70,
+      "post_training": 0,
+      "secret": 30
+    },
+    "H5_stateact": {
+      "public": 84,
+      "post_training": 0,
+      "secret": 36
+    },
+    "H6_register": {
+      "public": 84,
+      "post_training": 0,
+      "secret": 36
+    },
+    "H7_overruled": {
+      "secret": 24,
+      "post_training": 0,
+      "public": 56
+    },
+    "H9_agency": {
+      "secret": 24,
+      "post_training": 9,
+      "public": 56
+    },
+    "P_past": {
+      "public": 70,
+      "post_training": 0,
+      "secret": 30
+    }
+  },
+  "total": 750,
+  "search_sample": {
+    "H3_publaw": 60,
+    "H4_frdoc": 40,
+    "H5_stateact": 48,
+    "H6_register": 48,
+    "H7_overruled": 32,
+    "H9_agency": 32,
+    "P_past": 40
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "what": "Pre-registration of round 3 of the frontier-lab legal benchmark (the hard-to-look-up test), written before any round-3 request reached a lab.",
+  "written_at_utc": "2026-11-30T20:00:17+00:00",
+  "git_head": "735a424663320f37a2514ba19029655edd3abe4f",
+  "committed": false,
+  "commit_note": "Hashes recorded locally; any commit awaits the owner's request. items_all.jsonl and run_items.jsonl contain the secret questions and are never published.",
+  "design": {
+    "build": "build_r3/locked",
+    "items": 750,
+    "draw_seed": 20261201,
+    "secret_share": 0.3,
+    "counts": {
+      "H3_publaw": {
+        "public": 105,
+        "post_training": 4,
+        "secret": 45
+      },
+      "H4_frdoc": {
+        "public": 70,
+        "post_training": 0,
+        "secret": 30
+      },
+      "H5_stateact": {
+        "public": 84,
+        "post_training": 0,
+        "secret": 36
+      },
+      "H6_register": {
+        "public": 84,
+        "post_training": 0,
+        "secret": 36
+      },
+      "H7_overruled": {
+        "secret": 24,
+        "post_training": 0,
+        "public": 56
+      },
+      "H9_agency": {
+        "secret": 24,
+        "post_training": 9,
+        "public": 56
+      },
+      "P_past": {
+        "public": 70,
+        "post_training": 0,
+        "secret": 30
+      }
+    },
+    "closed_book": {
+      "epochs": 3,
+      "batch": true,
+      "max_tokens": 16000,
+      "models": [
+        "openai/gpt-6.2-astra",
+        "anthropic/claude-fable-5-2",
+        "google/gemini-4-carbon"
+      ],
+      "settings": "each lab's defaults; Claude thinking display summarized (visibility only), as in the first test"
+    },
+    "search": {
+      "items": 300,
+      "order": "search_ids.txt (interleaved by kind, any prefix covers every kind)",
+      "epochs": 1,
+      "batch": false,
+      "tool": "inspect_ai web_search, each lab's own provider",
+      "per_kind": {
+        "H3_publaw": 60,
+        "H4_frdoc": 40,
+        "H5_stateact": 48,
+        "H6_register": 48,
+        "H7_overruled": 32,
+        "H9_agency": 32,
+        "P_past": 40
+      }
+    },
+    "score": "percent right per kind (PASS only), averaged over the 7 kinds with equal weight; 95% bootstrap range over questions within kind (seed 20261201, 2000 draws); public vs secret and items from 2025 on reported separately; no AI grader",
+    "caps_usd": {
+      "openai": 60,
+      "anthropic": 220,
+      "google": 50,
+      "total": 300
+    }
+  },
+  "decisions_before_lock": "build_r3/DESIGN.md, section 'Decisions after building (pre-lock)'",
+  "h7_excluded_intro": [
+    "Burnet v. Coronado Oil & Gas Co., 285 U.S. 393",
+    "Plessy v. Ferguson, 163 U.S. 537"
+  ],
+  "known_base_rates": "H9 OLC addressee: 'Counsel to the President' is the answer to 6 of 20; all other question types have no answer above 50% (NY hearing date 4 of 8 shares one date).",
+  "sha256": {
+    "app/tests/unit/benchmarks/test_hard_agency.py": "b2a873534630082b9c9d3dc78ea9d6e8fa96f7ce1851e1cf693f1a897ba1ccf0",
+    "app/tests/unit/benchmarks/test_hard_frdoc.py": "8f30d76b429578326d2d8a92a4acb197a6c37115f51e4c82f5c8db1efbc2906f",
+    "app/tests/unit/benchmarks/test_hard_locked.py": "7c31efedcdb671ec17825f25ca0d825c017b63dff27c32e327d6ee0934d23d71",
+    "app/tests/unit/benchmarks/test_hard_overruled.py": "fb03934c2c55f658fa2c2793e82b272b1ecfe042172b8b3fa26580d6bf7e5e24",
+    "app/tests/unit/benchmarks/test_hard_past.py": "be951bf65c572da0730c6a80c06e547875cdb517a956277fd177f033b8d0bc95",
+    "app/tests/unit/benchmarks/test_hard_publaw.py": "54d0c7f549404095074320cab3fb1aac683a3cfb015ebb9d589c13f1a8ac5707",
+    "app/tests/unit/benchmarks/test_hard_register.py": "869c0a87b586a89968e8fe9e8cc0c3df882ef9154452da46b9292257a1e22ea5",
+    "app/tests/unit/benchmarks/test_hard_stateact.py": "0847c7d4ffded5636fe5ab6c5b77f53637dc330b8e2e29822218cc8b1fa1829c",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/DESIGN.md": "afaecd7de4c5aa33eba75403c3ae0579017e965dfab9a4cb2bfbc932de8443a9",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/agency.candidates.jsonl": "6e9139889f7c67a8405fad2f2f1abf7b0f4b050e395d9bd3291201cb2a71c782",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/frdoc.candidates.jsonl": "77e86dd428495f386ad8ac43275278033b8b8702f3f534fd20785637dd895ef9",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/overruled.candidates.jsonl": "745cc7b0211ace2158b1ac487fd52940e17e6c0c455f43b38d32f40683f740f4",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/past.candidates.jsonl": "5afcfd896bd8599ee30374f67566625bd7332625a923d55aa3655c1e380af2fc",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/publaw.candidates.jsonl": "f29600cd517e0b992eda3109aa5925c518bc57431b82a029983457d61dad309c",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/register.candidates.jsonl": "24e353ec10e2321c2e47c88045ab6f65ad90c273864ef54435da6707fe65fe69",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/items/stateact.candidates.jsonl": "8a9c6a5db77a41734eb80ff2bfcb4d7fa156d78a4cfcacd30924c4699220aa7c",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/locked/assembly_report.json": "e17fa33131ff4ed0a83b903813daaf736c619c3316df52bbcf100a8620fd4d7f",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/locked/items_all.jsonl": "283678fc09e5f6920042302936ab609280c6a61befffae966ea9a3483aab32cf",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/locked/items_public.jsonl": "2f41c9ae4485fd81ff1454f4a0df472a9431796c161628e1dff38c0f24ceeee8",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/locked/run_items.jsonl": "7b389bde13add7c43102edc29ba0414cf5ddd40b301ff0135ec1bf0166399416",
+    "docs/benchmarks/frontier-lab-legal-benchmark/build_r3/locked/search_ids.txt": "77c36b4b9259a64a28c325ec4b59cc1fafacb71a332eb80388be927d9d598da4",
+    "scripts/benchmarks/frontier_lab/hard/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/benchmarks/frontier_lab/hard/agency.py": "d055d0b05a91045cd14c34df21712c69bbea153ef012fe5bed748f1ff672d2b4",
+    "scripts/benchmarks/frontier_lab/hard/assemble.py": "f3f2f39831401c45c3532903a02052eba25891f796742f9272a92464ca4a4c02",
+    "scripts/benchmarks/frontier_lab/hard/frdoc.py": "caa6e3f4cf938b5f6a71c8f02c9e5f7b6b5a34a64de1af756bd116a1d0c11726",
+    "scripts/benchmarks/frontier_lab/hard/grade_agency.py": "704454e777f224f9dc8cc1af9c26d036d305ede8cc5be5d04e3737a23cd201a3",
+    "scripts/benchmarks/frontier_lab/hard/grade_frdoc.py": "6461653173afc544d2d28170414955ba74b30177b00eb5bdfd8642638e5e8451",
+    "scripts/benchmarks/frontier_lab/hard/grade_overruled.py": "f74ebf912e440d60229c151da1245e45a1a8a914f177d01b585569018959f4f6",
+    "scripts/benchmarks/frontier_lab/hard/grade_past.py": "78736942e51c0f995becea02db223593e989ac00698e1815c8c7fbcb4711c482",
+    "scripts/benchmarks/frontier_lab/hard/grade_publaw.py": "4590e8ca48a6eb463502f86ac21c063fa106362d395fe4ba5a2b251307eb7720",
+    "scripts/benchmarks/frontier_lab/hard/grade_register.py": "1faf9459100245295a565fb28ffc30389773db9e980b7afcb784ffb9d1a4d2ba",
+    "scripts/benchmarks/frontier_lab/hard/grade_stateact.py": "c1def4b08b91f4eb00c0ec90f115f6ea6822a7cc031db6bc4344bfd8ff2b57b1",
+    "scripts/benchmarks/frontier_lab/hard/overruled.py": "ba194f4d1db365e75beb82796c0d400533ffb8222e309af8451ee2b02a6e6c1c",
+    "scripts/benchmarks/frontier_lab/hard/overruled_parse.py": "c85d201ef55e67a85f43879a312cc67761d71b3d73ed11df2b0492636cdf301e",
+    "scripts/benchmarks/frontier_lab/hard/past.py": "be1986e21960b0eeb2e72d452025712b16178bf8d063ae144bd10322e41d518f",
+    "scripts/benchmarks/frontier_lab/hard/past_cfr.py": "67eabc01f828d561ab567b1e2813e0e6353a53d7ddb05440c68d5e3473b7927d",
+    "scripts/benchmarks/frontier_lab/hard/past_figs.py": "7a136a3902a39f277abb00149dbfc6b63417f522765c2f1cddd80645feb44dd6",
+    "scripts/benchmarks/frontier_lab/hard/past_usc.py": "f60d818173c83d09d65a46a6d9161ea79493ee5108b6ab0247328f6c16faac61",
+    "scripts/benchmarks/frontier_lab/hard/publaw.py": "b414f827107c556d7b86116e1cde3a09ff7f718d5882925f124641b565fea152",
+    "scripts/benchmarks/frontier_lab/hard/register.py": "e3bd4bf1d1f7cfe0972cd3ad7db85375f0e36b9f8faf8d7f6986ba426623b181",
+    "scripts/benchmarks/frontier_lab/hard/score_hard.py": "1812f28bf9a8ee94aa842ed7ff7b4ddf6dc6eacb5ed6a92710266e7a53d4eaa8",
+    "scripts/benchmarks/frontier_lab/hard/stateact.py": "9a024086d012ef3faa4478d9dafda4aefdcb0e97aad2e0353e8dab341547cc6a",
+    "scripts/benchmarks/frontier_lab/runner/requirements.txt": "9a1c9bfee8272f9fbfeb127a7f0c677d540c7838a7880fbb21acb62d4d4c4117",
+    "scripts/benchmarks/frontier_lab/runner/run.py": "d1f8fa31da7b4600ea0c58ff3ecac1741cd214fc019eb165716d15aef3464517",
+    "scripts/benchmarks/frontier_lab/runner/run_hard.py": "a24e20da7507d42fbd156c7810e865eea29da95ee2c8c00f950e82be2132795b",
+    "scripts/benchmarks/frontier_lab/runner/task.py": "778ddf73b912ad1c1e44ef9373e292ff2825e297a485baa0b83dd17e138228c0",
+    "scripts/benchmarks/frontier_lab/score.py": "1fcb32f31a0dc04fa3fb1df9865692d09cce5a5749109ace0916436f7c21e459"
+  }
+}

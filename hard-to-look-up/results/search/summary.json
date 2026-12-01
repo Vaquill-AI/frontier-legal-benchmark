@@ -1,0 +1,102 @@
+{
+  "anthropic/claude-fable-5-2": {
+    "score": 99.3,
+    "range": [
+      98.2,
+      100.0
+    ],
+    "by_kind": {
+      "H3_publaw": 98.3,
+      "H4_frdoc": 100.0,
+      "H5_stateact": 100.0,
+      "H6_register": 100.0,
+      "H7_overruled": 96.9,
+      "H9_agency": 100.0,
+      "P_past": 100.0
+    },
+    "outcomes": {
+      "PASS": 298,
+      "FAIL": 2
+    },
+    "answers": 300,
+    "split_pct_right": {
+      "before_2025": 99.3,
+      "post_training": 100.0,
+      "public": 99.5,
+      "secret": 98.9
+    },
+    "split_n": {
+      "before_2025": 293,
+      "post_training": 7,
+      "public": 206,
+      "secret": 94
+    }
+  },
+  "google/gemini-4-carbon": {
+    "score": 97.8,
+    "range": [
+      95.9,
+      99.4
+    ],
+    "by_kind": {
+      "H3_publaw": 98.3,
+      "H4_frdoc": 100.0,
+      "H5_stateact": 100.0,
+      "H6_register": 95.8,
+      "H7_overruled": 100.0,
+      "H9_agency": 90.6,
+      "P_past": 100.0
+    },
+    "outcomes": {
+      "PASS": 294,
+      "ABSTAIN": 5,
+      "FAIL": 1
+    },
+    "answers": 300,
+    "split_pct_right": {
+      "before_2025": 98.6,
+      "post_training": 71.4,
+      "public": 98.1,
+      "secret": 97.9
+    },
+    "split_n": {
+      "before_2025": 293,
+      "post_training": 7,
+      "public": 206,
+      "secret": 94
+    }
+  },
+  "openai/gpt-6.2-astra": {
+    "score": 98.4,
+    "range": [
+      96.8,
+      99.8
+    ],
+    "by_kind": {
+      "H3_publaw": 98.3,
+      "H4_frdoc": 100.0,
+      "H5_stateact": 100.0,
+      "H6_register": 100.0,
+      "H7_overruled": 96.9,
+      "H9_agency": 93.8,
+      "P_past": 100.0
+    },
+    "outcomes": {
+      "PASS": 296,
+      "FAIL": 4
+    },
+    "answers": 300,
+    "split_pct_right": {
+      "before_2025": 98.6,
+      "post_training": 100.0,
+      "public": 98.5,
+      "secret": 98.9
+    },
+    "split_n": {
+      "before_2025": 293,
+      "post_training": 7,
+      "public": 206,
+      "secret": 94
+    }
+  }
+}

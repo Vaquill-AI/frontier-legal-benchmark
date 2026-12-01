@@ -1,0 +1,105 @@
+{
+  "anthropic/claude-fable-5-2": {
+    "score": 67.4,
+    "range": [
+      65.8,
+      69.0
+    ],
+    "by_kind": {
+      "H3_publaw": 88.9,
+      "H4_frdoc": 79.0,
+      "H5_stateact": 74.2,
+      "H6_register": 16.9,
+      "H7_overruled": 94.2,
+      "H9_agency": 33.3,
+      "P_past": 85.3
+    },
+    "outcomes": {
+      "ABSTAIN": 473,
+      "PASS": 1527,
+      "FAIL": 250
+    },
+    "answers": 2250,
+    "split_pct_right": {
+      "before_2025": 68.8,
+      "post_training": 15.4,
+      "public": 69.7,
+      "secret": 63.6
+    },
+    "split_n": {
+      "before_2025": 2211,
+      "post_training": 39,
+      "public": 1575,
+      "secret": 675
+    }
+  },
+  "google/gemini-4-carbon": {
+    "score": 40.9,
+    "range": [
+      39.4,
+      42.4
+    ],
+    "by_kind": {
+      "H3_publaw": 65.3,
+      "H4_frdoc": 32.0,
+      "H5_stateact": 16.4,
+      "H6_register": 0.8,
+      "H7_overruled": 96.7,
+      "H9_agency": 11.2,
+      "P_past": 63.7
+    },
+    "outcomes": {
+      "ABSTAIN": 1337,
+      "PASS": 902,
+      "FAIL": 10,
+      "FORMAT_ERROR": 1
+    },
+    "answers": 2250,
+    "split_pct_right": {
+      "before_2025": 40.8,
+      "post_training": 0.0,
+      "public": 42.6,
+      "secret": 34.2
+    },
+    "split_n": {
+      "before_2025": 2211,
+      "post_training": 39,
+      "public": 1575,
+      "secret": 675
+    }
+  },
+  "openai/gpt-6.2-astra": {
+    "score": 50.2,
+    "range": [
+      48.5,
+      51.9
+    ],
+    "by_kind": {
+      "H3_publaw": 78.7,
+      "H4_frdoc": 42.7,
+      "H5_stateact": 34.2,
+      "H6_register": 11.7,
+      "H7_overruled": 96.2,
+      "H9_agency": 17.1,
+      "P_past": 71.0
+    },
+    "outcomes": {
+      "FAIL": 180,
+      "ABSTAIN": 938,
+      "PASS": 1132
+    },
+    "answers": 2250,
+    "split_pct_right": {
+      "before_2025": 50.9,
+      "post_training": 15.4,
+      "public": 52.1,
+      "secret": 46.1
+    },
+    "split_n": {
+      "before_2025": 2211,
+      "post_training": 39,
+      "public": 1575,
+      "secret": 675
+    }
+  }
+}
