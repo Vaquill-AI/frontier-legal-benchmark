@@ -210,6 +210,36 @@ def search(theme: str):
     svg.save(f"search-{theme}.svg")
 
 
+def overview(theme: str):
+    """Top-of-README overview: both tests from memory, and the second test with web search."""
+    t = THEMES[theme]
+    hard = json.loads((OUT / "hard-to-look-up/results/headline.json").read_text())["models"]
+    svg = Svg(980, 400, t, "Both tests at a glance: scores from memory and with web search")
+    svg.text(32, 42, "Both tests at a glance", 20, weight=600)
+    svg.text(32, 66, "Score out of 100. Every answer graded by fixed rules against an official source", 14, t["ink2"])
+    first, second = t["series"][0], t["series"][1]
+    lx0, lx1, rx0, rx1, top = 200, 500, 640, 900, 110
+    svg.text(32, 102, "From memory", 16, weight=600)
+    svg.text(rx0, 102, "With web search (second test)", 16, weight=600)
+    for i, m in enumerate(MODELS):
+        y = top + i * 76
+        svg.text(lx0 - 14, y + 32, H["models"][m]["name"], 16, anchor="end")
+        rows = ((H["models"][m]["composite"] * 100, first), (hard[m]["closed_book"]["score"], second))
+        for j, (v, c) in enumerate(rows):
+            yy = y + 8 + j * 26
+            svg.bar(lx0, yy, v / 100 * (lx1 - lx0), 22, c, 4)
+            svg.text(lx0 + v / 100 * (lx1 - lx0) + 8, yy + 16, f"{v:.1f}", 14, weight=600)
+        v = hard[m]["search"]["score"]
+        svg.bar(rx0, y + 21, v / 100 * (rx1 - rx0), 22, second, 4)
+        svg.text(rx0 + v / 100 * (rx1 - rx0) + 8, y + 37, f"{v:.1f}", 14, weight=600)
+    ly = top + 3 * 76 + 18
+    svg.rect(32, ly - 11, 12, 12, first)
+    svg.text(50, ly, "First test: the law as it reads today (statute score)", 13, t["ink2"])
+    svg.rect(430, ly - 11, 12, 12, second)
+    svg.text(448, ly, "Second test: questions that are hard to look up", 13, t["ink2"])
+    svg.save(f"overview-{theme}.svg")
+
+
 def share():
     """1200x630 image for link previews, light theme: both tests from memory, and the second test with search."""
     t = THEMES["light"]
@@ -283,5 +313,6 @@ for th in THEMES:
                    ("OTHER_WRONG", "another wrong number", "bad", white), ("ABSTAIN", "I don't know", "neutral", white)])
     contamination(th)
     search(th)
+    overview(th)
 share()
 print(sorted(p.name for p in CH.iterdir()))

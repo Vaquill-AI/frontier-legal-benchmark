@@ -9,6 +9,7 @@ It asks how the law read years ago, which act or rule changed a section, which l
 We ran it from memory and with each company's own web search, on the same three models as the first test.
 As before, a fixed set of rules graded every answer against an official source, no AI model graded anything, and we locked the questions and rules before any model saw them.
 
+> [!NOTE]
 > Vaquill, which ran this test, is [a legal data lab for AI](https://vaquill.ai).
 > We sell US primary law to AI developers, and these are the kinds of questions where a legal data supplier should help most.
 > That is why we locked every rule before the test and publish every public answer and grade.
@@ -36,7 +37,7 @@ With search the three ranges overlap, so the search results do not rank the mode
 
 ### 1. Web search still solves questions chosen to be hard to look up
 
-The three models gave 900 answers to the 300 questions we asked with search, and only 7 were wrong, with 5 more "I don't know".
+The three models gave 900 answers to the 300 questions we asked with search, and only **7** were wrong, with 5 more "I don't know".
 
 | Kind of question | Questions | Claude | GPT | Gemini |
 | --- | --- | --- | --- | --- |
@@ -62,12 +63,12 @@ On these same 300 questions, the models were right 69.0% (Claude), 53.3% (GPT) a
   <img alt="From memory, by kind. What the law said before: 85.3, 71.0, 63.7. Which federal law changed it: 88.9, 78.7, 65.3. Which federal rule changed it: 79.0, 42.7, 32.0. Which state law changed it: 74.2, 34.2, 16.4. State register facts: 16.9, 11.7, 0.8. Which case overruled it: 94.2, 96.2, 96.7. Agency decisions: 33.3, 17.1, 11.2." src="../charts/hard-kinds-light.svg">
 </picture>
 
-State register facts scored between 0.8 and 16.9.
+*State register facts* scored between **0.8 and 16.9**.
 These questions ask for a filing number, docket number, hearing date or comment deadline printed in a state register, and no model got a single New York question right.
 
-Agency decisions scored between 11.2 and 33.3.
+*Agency decisions* scored between **11.2 and 33.3**.
 These ask for the date of a Merit Systems Protection Board decision, or the date or addressee of an Office of Legal Counsel opinion.
-The models almost never knew the dates of Board decisions, with 5 right answers out of 360.
+The models almost never knew the dates of Board decisions, with **5** right answers out of 360.
 
 Which case overruled a decision was the exception, at 94 to 97% for every model, because these are famous decisions that are widely discussed.
 The models differed most on which federal rule or state law changed a section, where Claude was right 79% and 74% of the time and Gemini 32% and 16%.
@@ -85,7 +86,7 @@ The models differed most on which federal rule or state law changed a section, w
 | GPT 6.2 Astra | 86.3% | 41.7% |
 | Gemini 4 Carbon | 98.8% | 59.4% |
 
-Gemini gave only 11 wrong answers out of 2,250, but it declined about 6 times in 10.
+Gemini gave only **11** wrong answers out of 2,250, but it declined about 6 times in 10.
 Claude answered the most often and was right the most often.
 The chart counts every answer, while the scores at the top count each kind of question equally, which is why their numbers differ a little.
 
@@ -103,7 +104,7 @@ With search, Claude and GPT got all 7 of the sampled ones right and Gemini got 5
 | GPT 6.2 Astra | 381 | $23 in tokens, plus about $4 in search fees |
 | Gemini 4 Carbon | not reported by the API | $6 in tokens, plus search fees |
 
-Claude searched far more often and read long pages, so its run cost about six times as much as GPT's for a score within one point.
+Claude searched far more often and read long pages, so its run cost about **six times** as much as GPT's for a score within one point.
 The search fees are our own estimates from the number of searches and each company's list price, and the companies' bills are the final word.
 
 ### 6. The secret questions were harder for every model
@@ -138,7 +139,9 @@ The corrected scoring moves no score by more than 1.2 points and does not change
 | GPT 6.2 Astra | 50.4 (48.6 to 52.0) | 99.6 (98.7 to 100) |
 | Gemini 4 Carbon | 40.9 (39.4 to 42.5) | 98.1 (96.3 to 99.6) |
 
-The scores at the top of this page remain the official result, because those are the rules we locked in.
+> [!IMPORTANT]
+> The scores at the top of this page remain the official result, because those are the rules we locked in.
+
 The fixes to public questions are in `data/gold_corrections.public.jsonl`.
 
 ## What we asked

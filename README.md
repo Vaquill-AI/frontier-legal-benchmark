@@ -1,20 +1,44 @@
 # How well do AI models know US law?
 
-We tested the top AI model from OpenAI, Anthropic and Google on United States law, in two separate tests.
+*Two locked tests of the top AI model from OpenAI, Anthropic and Google, graded by fixed rules against official sources.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/overview-dark.svg">
+  <img alt="From memory, first test statute score and second test score: Claude Fable 5.2 70.6 and 67.4, GPT 6.2 Astra 48.8 and 50.2, Gemini 4 Carbon 39.6 and 40.9. With web search in the second test: 99.3, 98.4 and 97.8." src="charts/overview-light.svg">
+</picture>
+
+**Jump to** [Results](#results-at-a-glance) · [How the tests work](#how-the-tests-work) · [First test](#first-test-the-law-as-it-reads-today) · [Second test](#second-test-questions-that-are-hard-to-look-up) · [Terms](#terms-used-on-this-page) · [Files](#what-is-in-this-repository)
+
 From memory, the three models are far apart, and all of them do worst on laws that changed recently.
 With web search turned on, all three get almost every answer right, even on the questions we built to be hard to look up.
 
-The first test has 1,402 questions about the law as it reads today: statutes, regulations and court cases.
-We asked every question from memory, and then asked 67 of them again with web search.
-The second test has 750 questions whose answers are not on the current version of any law's page, such as what a section said years ago or which act changed it.
-We asked all 750 from memory and 300 of them with web search.
-
-An official source holds the answer to every question, and a fixed set of rules graded every answer against it, so no AI model did any grading.
-In both tests we locked the questions and the grading rules before any model saw a question.
-
+> [!NOTE]
 > Vaquill, which ran these tests, is [a legal data lab for AI](https://vaquill.ai).
 > We sell US statutes, regulations and court decisions to AI developers, so we have a stake in how well AI models know the law.
 > That is the reason we locked every rule in advance and publish every answer and grade, so anyone can check our work.
+
+## How the tests work
+
+| | First test | Second test |
+| --- | --- | --- |
+| What it asks | The law as it reads today: statutes, regulations and court cases | What the current page of the law cannot answer, such as what a section said years ago or which act changed it |
+| From memory | **1,402** questions, each asked 3 times | **750** questions, each asked 3 times |
+| With web search | 67 questions, added after the plan | **300** questions, part of the plan |
+| Kept secret | 405 questions | 225 questions |
+| Full report | [Below](#first-test-the-law-as-it-reads-today) and in [docs/REPORT.md](docs/REPORT.md) | [hard-to-look-up/README.md](hard-to-look-up/README.md) |
+
+Both tests followed the same steps, and no AI model graded any answer.
+
+```mermaid
+flowchart LR
+    A["Build questions from<br/>official sources"] --> B["Lock questions and rules<br/>with file fingerprints"]
+    B --> C["Ask each model<br/>from memory"]
+    B --> D["Ask again with each<br/>company's web search"]
+    C --> E["Grade by fixed rules<br/>against the official source"]
+    D --> E
+    E --> F["Score each kind of question<br/>and average them equally"]
+    F --> G["Check the grades against sources<br/>and publish every answer"]
+```
 
 ## Results at a glance
 
@@ -23,24 +47,23 @@ You can think of it as an exam without notes.
 
 | Model | First test, statutes | First test, case law | Second test |
 | --- | --- | --- | --- |
-| Claude Fable 5.2 (Anthropic) | **70.6** (67.4 to 73.8) | **37.3** (33.1 to 41.5) | **67.4** (65.8 to 69.0) |
-| GPT 6.2 Astra (OpenAI) | 48.8 (45.4 to 52.2) | 30.7 (26.9 to 34.6) | 50.2 (48.5 to 51.9) |
-| Gemini 4 Carbon (Google) | 39.6 (37.1 to 42.1) | 27.6 (24.2 to 30.9) | 40.9 (39.4 to 42.4) |
+| Claude Fable 5.2 (Anthropic) | **70.6** <sub>67.4 to 73.8</sub> | **37.3** <sub>33.1 to 41.5</sub> | **67.4** <sub>65.8 to 69.0</sub> |
+| GPT 6.2 Astra (OpenAI) | 48.8 <sub>45.4 to 52.2</sub> | 30.7 <sub>26.9 to 34.6</sub> | 50.2 <sub>48.5 to 51.9</sub> |
+| Gemini 4 Carbon (Google) | 39.6 <sub>37.1 to 42.1</sub> | 27.6 <sub>24.2 to 30.9</sub> | 40.9 <sub>39.4 to 42.4</sub> |
 
 With web search, each model used its own company's search tool.
-The 67-question run in the first test was added after the plan was written, so treat it as a rough check.
-The 300-question run in the second test was part of the plan.
 
-| Model | First test (67 questions) | Second test (300 questions) |
+| Model | First test, 67 questions[^sample] | Second test, 300 questions |
 | --- | --- | --- |
-| Claude Fable 5.2 | 89.6% (60 of 67) | **99.3** (98.2 to 100) |
-| GPT 6.2 Astra | **100%** (67 of 67) | **98.4** (96.8 to 99.8) |
-| Gemini 4 Carbon | 98.5% (66 of 67) | **97.8** (95.9 to 99.4) |
+| Claude Fable 5.2 | 89.6% (60 of 67) | **99.3** <sub>98.2 to 100</sub> |
+| GPT 6.2 Astra | **100%** (67 of 67) | **98.4** <sub>96.8 to 99.8</sub> |
+| Gemini 4 Carbon | 98.5% (66 of 67) | **97.8** <sub>95.9 to 99.4</sub> |
 
-Scores are out of 100, and the range in brackets is how far a score could move by chance.
+Scores are out of 100, and the small numbers beside each score are its range, which is how far the score could move by chance.
 From memory, Claude comes first, GPT second and Gemini third on every score, and none of the gaps can be put down to chance.
 With search the gaps almost vanish, and in the second test the three ranges overlap, so search does not separate the models at all.
-Claude's lower figure in the first search run comes from a single kind of question, which [finding 7](#7-web-search-closes-most-of-the-gap) explains.
+
+[^sample]: This run was added after the plan was written, so treat it as a rough check. Claude's lower figure comes from a single kind of question, which [finding 7](#7-web-search-closes-most-of-the-gap) explains.
 
 ## First test: the law as it reads today
 
@@ -77,7 +100,7 @@ We added that count after the test as an extra way to read the results, and it d
 #### 2. Laws that changed recently were the hardest questions
 
 We took federal regulations that changed after January 1, 2025, and blanked out the one number that changed.
-The best model filled in today's number 44% of the time.
+The best model filled in today's number only **44%** of the time.
 The most common mistake for every model was the number from before the change, which means the model learned the rule correctly but has not caught up with it.
 
 <picture>
@@ -89,12 +112,12 @@ The most common mistake for every model was the number from before the change, w
 
 We paired quotes with legal citations and made some of the pairs wrong, usually by quoting the section next door.
 An AI model drafting a legal document makes exactly this kind of mistake.
-Judging one quote at a time, Claude was right 88% of the time, GPT 80% and Gemini 52%.
+Judging one quote at a time, Claude was right **88%** of the time, GPT **80%** and Gemini **52%**.
 
 #### 4. Models rarely invent a court case
 
 When we asked whether a case citation was real, the models mostly answered "I don't know".
-Across the whole test, only one answer called a made-up case real.
+Across the whole test, only **one** answer called a made-up case real.
 
 #### 5. Models can give a case's citation but rarely work back from one
 
@@ -173,7 +196,7 @@ That trial is not published here, and the planning documents call it "round 1".
 
 Fixed rules grade every answer the same way, but a rule can still be wrong.
 After the test we picked 150 grades at random and checked each one against the official government source.
-Our grade matched in **133 of 150 (88.7%)**.
+Our grade matched in **133 of 150** (88.7%).
 We traced the other 17 to three causes:
 
 | Mismatches | Cause | What we did |
@@ -184,7 +207,9 @@ We traced the other 17 to three causes:
 
 Then we fixed or removed every badly built question we could find, 16 in all, and scored the test again.
 Each model's statute score rose by about one point (to 72.1, 49.7 and 40.5), and the order stayed the same.
-The original scores remain the official result, because those are the rules we locked in.
+> [!IMPORTANT]
+> The original scores remain the official result, because those are the rules we locked in.
+
 [docs/CHANGES.md](docs/CHANGES.md) lists every change made after the test.
 
 ### Limits of this test
@@ -207,10 +232,10 @@ We asked all 750 from memory, three times each, and 300 of them once with web se
   <img alt="From memory: Claude Fable 5.2 67.4, GPT 6.2 Astra 50.2, Gemini 4 Carbon 40.9. With web search: 99.3, 98.4, 97.8." src="charts/hard-headline-light.svg">
 </picture>
 
-Search still solved it, and of 900 answers with search the three models got only 7 wrong.
+Search still solved it, and of 900 answers with search the three models got only **7** wrong.
 The answers sit in old editions of the code, amendment notes, scanned registers and agency PDFs, and the models found those documents and read the answers off them.
 
-From memory, every model failed on state register facts (0.8 to 16.9) and agency decisions (11.2 to 33.3).
+From memory, every model failed on *state register facts* (**0.8 to 16.9**) and *agency decisions* (**11.2 to 33.3**).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/hard-kinds-dark.svg">
@@ -218,15 +243,17 @@ From memory, every model failed on state register facts (0.8 to 16.9) and agency
 </picture>
 
 As in the first test, how often a model says "I don't know" made the biggest difference.
-Gemini declined 59% of the time, but when it did answer it was right 98.8% of the time, and it gave only 11 wrong answers out of 2,250.
+Gemini declined **59%** of the time, but when it did answer it was right **98.8%** of the time, and it gave only **11** wrong answers out of 2,250.
 Thirteen questions are about laws or decisions from 2025 on.
 From memory Claude and GPT each got 6 of 39 answers right and Gemini none, while with search Claude and GPT got all 7 of the sampled ones and Gemini 5.
-The cost of searching varied far more than the results did, and Claude's search run cost about six times as much as GPT's for a score within one point.
+The cost of searching varied far more than the results did, and Claude's search run cost about **six times** as much as GPT's for a score within one point.
 
 After the test we checked the answer keys against their sources.
 We found one wrong key and one secret question with two right answers, and our rules had missed two right answers from GPT.
 Fixing all of them moves no score by more than 1.2 points and does not change the order.
-The scores above remain the official result.
+
+> [!IMPORTANT]
+> The scores above remain the official result, because those are the rules we locked in.
 
 The [full report on the second test](hard-to-look-up/README.md) has every finding, the grading check, the questions and the files.
 
